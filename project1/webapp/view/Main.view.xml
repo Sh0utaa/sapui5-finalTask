@@ -2,9 +2,10 @@
     controllerName="project1.controller.Main"
     xmlns="sap.m"
     xmlns:mvc="sap.ui.core.mvc">
-    <Page id="page" title="{i18n>pageTitle}">
+    <Page id="page" title="{i18n>title}">
         <List
             id="odata-list"
+            headerText="{i18n>listTitle}"
             mode="MultiSelect"
             growing="true"
             items="{odata>/VehicleListings}">
@@ -13,28 +14,42 @@
                     type="Navigation"
                     press=".onPress"
                     title="{odata>Make} {odata>Model}"
+                    intro="{odata>Year}"
                     number="{
-                        path: 'odata>CurrentBid',
-                        type: 'sap.ui.model.type.Decimal'
+                        parts: [
+                            { path: 'odata>CurrentBid' },
+                            { value: 'EUR' }
+                        ],
+                        type: 'sap.ui.model.type.Currency',
+                        formatOptions: { showMeasure: false }
                     }"
                     numberUnit="EUR">
                     <attributes>
-                        <ObjectAttribute text="{odata>Location}" />
-                        <ObjectAttribute text="{
-                            parts: [
-                                { path: 'odata>Mileage' },
-                                { path: 'odata>FuelType' },
-                                { path: 'odata>Transmission' },
-                                { path: 'odata>EndDate' }
-                            ],
-                            formatter: '.formatter.formatVehicleInfo'
-                        }" />
+                        <ObjectAttribute
+                            title="{i18n>location}"
+                            text="{odata>Location}" />
+                        <ObjectAttribute
+                            title="{i18n>mileage}"
+                            text="{
+                                path: 'odata>Mileage',
+                                type: 'sap.ui.model.type.Integer',
+                                formatOptions: { groupingEnabled: true }
+                            } km" />
+                        <ObjectAttribute
+                            title="{i18n>transmission}"
+                            text="{odata>Transmission}" />
                     </attributes>
                     <firstStatus>
                         <ObjectStatus
                             text="{odata>PrimaryDamage}"
-                            state="Warning" />
+                            state="Warning"
+                            icon="sap-icon://alert" />
                     </firstStatus>
+                    <secondStatus>
+                        <ObjectStatus
+                            text="{odata>FuelType}"
+                            state="None" />
+                    </secondStatus>
                 </ObjectListItem>
             </items>
         </List>
