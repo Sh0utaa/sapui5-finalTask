@@ -90,9 +90,6 @@
                 <EntitySet Name="Bids"
                            EntityType="VehicleAuction.Bid"/>
 
-                <EntitySet Name="VehicleImages"
-                           EntityType="VehicleAuction.VehicleImage"/>
-
                 <AssociationSet
                     Name="Listing_BidsSet"
                     Association="VehicleAuction.Listing_Bids">
