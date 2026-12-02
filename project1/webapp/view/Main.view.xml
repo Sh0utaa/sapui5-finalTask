@@ -5,10 +5,24 @@
     <Page id="page" title="{i18n>title}">
         <List
             id="odata-list"
-            headerText="{i18n>listTitle}"
             mode="MultiSelect"
             growing="true"
             items="{odata>/VehicleListings}">
+            <headerToolbar>
+                <Toolbar>
+                    <ToolbarSpacer/>
+                    <Button
+                        id="addUserButton"
+                        icon="sap-icon://add"
+                        tooltip="{i18n>createButtonText}"
+                        press=".onCreate" />
+                    <Button 
+                        id="deleteUserButton" 
+                        icon="sap-icon://delete" 
+                        press=".onDelete" 
+                        tooltip="{i18n>deleteButtonText}" />
+                </Toolbar>
+            </headerToolbar>
             <items>
                 <ObjectListItem
                     type="Navigation"
