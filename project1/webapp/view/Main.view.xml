@@ -20,9 +20,15 @@
                     numberUnit="EUR">
                     <attributes>
                         <ObjectAttribute text="{odata>Location}" />
-
-                        <!-- TODO need to format this -->
-                        <ObjectAttribute text="{odata>Mileage} km · {odata>FuelType} · {odata>Transmission} · {odata>Year}" />
+                        <ObjectAttribute text="{
+                            parts: [
+                                { path: 'odata>Mileage' },
+                                { path: 'odata>FuelType' },
+                                { path: 'odata>Transmission' },
+                                { path: 'odata>EndDate' }
+                            ],
+                            formatter: '.formatter.formatVehicleInfo'
+                        }" />
                     </attributes>
                     <firstStatus>
                         <ObjectStatus
