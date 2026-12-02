@@ -19,7 +19,7 @@
                     <Button 
                         id="deleteUserButton" 
                         icon="sap-icon://delete" 
-                        press=".onDelete" 
+                        press=".onConfirmationMessageBoxPress" 
                         tooltip="{i18n>deleteButtonText}" />
                 </Toolbar>
             </headerToolbar>
