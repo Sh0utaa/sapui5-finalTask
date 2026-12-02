@@ -1,6 +1,36 @@
-<mvc:View controllerName="project1.controller.Main"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
+<mvc:View
+    controllerName="project1.controller.Main"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+    <Page id="page" title="{i18n>pageTitle}">
+        <List
+            id="odata-list"
+            mode="MultiSelect"
+            growing="true"
+            items="{odata>/VehicleListings}">
+            <items>
+                <ObjectListItem
+                    type="Navigation"
+                    press=".onPress"
+                    title="{odata>Make} {odata>Model}"
+                    number="{
+                        path: 'odata>CurrentBid',
+                        type: 'sap.ui.model.type.Decimal'
+                    }"
+                    numberUnit="EUR">
+                    <attributes>
+                        <ObjectAttribute text="{odata>Location}" />
+
+                        <!-- TODO need to format this -->
+                        <ObjectAttribute text="{odata>Mileage} km · {odata>FuelType} · {odata>Transmission} · {odata>Year}" />
+                    </attributes>
+                    <firstStatus>
+                        <ObjectStatus
+                            text="{odata>PrimaryDamage}"
+                            state="Warning" />
+                    </firstStatus>
+                </ObjectListItem>
+            </items>
+        </List>
     </Page>
 </mvc:View>
