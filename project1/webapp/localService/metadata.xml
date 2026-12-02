@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx
+    Version="1.0"
+    xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+
+    <edmx:DataServices
+        m:DataServiceVersion="2.0"
+        xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+
+        <Schema
+            Namespace="VehicleAuction"
+            xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+
+            <EntityType Name="VehicleListing">
+                <Key>
+                    <PropertyRef Name="ListingID"/>
+                </Key>
+
+                <Property Name="ListingID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="VIN" Type="Edm.String" MaxLength="17"/>
+                <Property Name="Make" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="Model" Type="Edm.String" Nullable="false" MaxLength="60"/>
+                <Property Name="Year" Type="Edm.Int32"/>
+                <Property Name="Mileage" Type="Edm.Int32"/>
+                <Property Name="FuelType" Type="Edm.String" MaxLength="30"/>
+                <Property Name="Transmission" Type="Edm.String" MaxLength="30"/>
+                <Property Name="EngineCapacity" Type="Edm.Decimal" Precision="5" Scale="2"/>
+                <Property Name="Color" Type="Edm.String" MaxLength="30"/>
+                <Property Name="StartingPrice" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="2"/>
+                <Property Name="CurrentBid" Type="Edm.Decimal" Precision="12" Scale="2"/>
+                <Property Name="AuctionStart" Type="Edm.DateTime"/>
+                <Property Name="AuctionEnd" Type="Edm.DateTime"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="PrimaryDamage" Type="Edm.String" MaxLength="100"/>
+                <Property Name="SecondaryDamage" Type="Edm.String" MaxLength="100"/>
+                <Property Name="RunsAndDrives" Type="Edm.Boolean"/>
+                <Property Name="Location" Type="Edm.String" MaxLength="100"/>
+                <Property Name="ImageUrl" Type="Edm.String" MaxLength="500"/>
+
+                <NavigationProperty
+                    Name="Bids"
+                    Relationship="VehicleAuction.Listing_Bids"
+                    FromRole="VehicleListing"
+                    ToRole="Bid"/>
+
+                <NavigationProperty
+                    Name="Images"
+                    Relationship="VehicleAuction.Listing_Images"
+                    FromRole="VehicleListing"
+                    ToRole="VehicleImage"/>
+            </EntityType>
+
+            <EntityType Name="Bid">
+                <Key>
+                    <PropertyRef Name="BidID"/>
+                </Key>
+
+                <Property Name="BidID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="ListingID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="BidderName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="BidAmount" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="2"/>
+                <Property Name="BidDate" Type="Edm.DateTime"/>
+
+                <NavigationProperty
+                    Name="Listing"
+                    Relationship="VehicleAuction.Listing_Bids"
+                    FromRole="Bid"
+                    ToRole="VehicleListing"/>
+            </EntityType>
+
+            <EntityType Name="VehicleImage">
+                <Key>
+                    <PropertyRef Name="ImageID"/>
+                </Key>
+
+                <Property Name="ImageID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="ListingID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="ImageUrl" Type="Edm.String" Nullable="false" MaxLength="500"/>
+                <Property Name="ImageType" Type="Edm.String" MaxLength="40"/>
+                <Property Name="IsPrimary" Type="Edm.Boolean"/>
+
+                <NavigationProperty
+                    Name="Listing"
+                    Relationship="VehicleAuction.Listing_Images"
+                    FromRole="VehicleImage"
+                    ToRole="VehicleListing"/>
+            </EntityType>
+
+            <Association Name="Listing_Bids">
+                <End Type="VehicleAuction.VehicleListing"
+                     Role="VehicleListing"
+                     Multiplicity="1"/>
+                <End Type="VehicleAuction.Bid"
+                     Role="Bid"
+                     Multiplicity="*"/>
+
+                <ReferentialConstraint>
+                    <Principal Role="VehicleListing">
+                        <PropertyRef Name="ListingID"/>
+                    </Principal>
+                    <Dependent Role="Bid">
+                        <PropertyRef Name="ListingID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+
+            <Association Name="Listing_Images">
+                <End Type="VehicleAuction.VehicleListing"
+                     Role="VehicleListing"
+                     Multiplicity="1"/>
+                <End Type="VehicleAuction.VehicleImage"
+                     Role="VehicleImage"
+                     Multiplicity="*"/>
+
+                <ReferentialConstraint>
+                    <Principal Role="VehicleListing">
+                        <PropertyRef Name="ListingID"/>
+                    </Principal>
+                    <Dependent Role="VehicleImage">
+                        <PropertyRef Name="ListingID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+
+            <EntityContainer
+                Name="VehicleAuctionService"
+                m:IsDefaultEntityContainer="true">
+
+                <EntitySet Name="VehicleListings"
+                           EntityType="VehicleAuction.VehicleListing"/>
+
+                <EntitySet Name="Bids"
+                           EntityType="VehicleAuction.Bid"/>
+
+                <EntitySet Name="VehicleImages"
+                           EntityType="VehicleAuction.VehicleImage"/>
+
+                <AssociationSet
+                    Name="Listing_BidsSet"
+                    Association="VehicleAuction.Listing_Bids">
+                    <End EntitySet="VehicleListings" Role="VehicleListing"/>
+                    <End EntitySet="Bids" Role="Bid"/>
+                </AssociationSet>
+
+                <AssociationSet
+                    Name="Listing_ImagesSet"
+                    Association="VehicleAuction.Listing_Images">
+                    <End EntitySet="VehicleListings" Role="VehicleListing"/>
+                    <End EntitySet="VehicleImages" Role="VehicleImage"/>
+                </AssociationSet>
+
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
