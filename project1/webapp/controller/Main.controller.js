@@ -1,9 +1,10 @@
 sap.ui.define([
     "project1/controller/BaseController",
+    "project1/utils/Helper",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
     "sap/m/MessageToast"
-], (BaseController, JSONModel, MessageBox, MessageToast) => {
+], (BaseController, Helper, JSONModel, MessageBox, MessageToast) => {
     "use strict";
 
     return BaseController.extend("project1.controller.Main", {
@@ -29,15 +30,7 @@ sap.ui.define([
         },
 
         onConfirmationMessageBoxPress () {
-            MessageBox.confirm("Are you sure you want to delete selected records?", {
-                emphasizedAction: MessageBox.Action.OK,
-                icon: MessageBox.Icon.WARNING,
-                onClose: (sAction) => {
-                    if (sAction === MessageBox.Action.OK) {
-                        this.onDelete();
-                    }
-                }
-            });
+            Helper.confirm(() => this.onDelete(), this.getText("deletionConfirmationMultiple"));
         },
 
         onSelectionChange() {

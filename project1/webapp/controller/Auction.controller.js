@@ -1,9 +1,10 @@
 sap.ui.define([
     "project1/controller/BaseController",
     "sap/ui/core/routing/History",
+    "project1/utils/Helper",
     "sap/m/MessageBox",
     "sap/m/MessageToast"
-], (BaseController, History, MessageBox, MessageToast) => {
+], (BaseController, History, Helper, MessageBox, MessageToast) => {
     "use strict";
 
     return BaseController.extend("project1.controller.Auction", {
@@ -37,16 +38,8 @@ sap.ui.define([
         },
 
 
-        onConfirmationMessageBoxPress () {
-            MessageBox.confirm("Are you sure you want to delete selected records?", {
-                emphasizedAction: MessageBox.Action.OK,
-                icon: MessageBox.Icon.WARNING,
-                onClose: (sAction) => {
-                    if (sAction === MessageBox.Action.OK) {
-                        this.onDelete();
-                    }
-                }
-            });
+        onConfirmationMessageBoxPress() {
+            Helper.confirm(() => this.onDelete(), this.getText("deletionConfirmationSingle"));
         },
 
         onDelete() {
