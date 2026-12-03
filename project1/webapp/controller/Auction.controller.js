@@ -23,11 +23,15 @@ sap.ui.define([
             this.getView().setModel(oModel, "view");
         },
 
+        _setEditable(bValue) {
+            this.getModel("view").setProperty("/editable", bValue);
+        },
+
         onRouteMatched(oEvent) {
             const sVehicleID = oEvent.getParameter("arguments").vehicleID;
             const sPath = `/VehicleListings(${sVehicleID})`;
 
-            this.getModel("view").setProperty("/editable", false);
+            this._setEditable(false);
 
             this.getView().bindElement({
                 path: sPath,
@@ -49,15 +53,27 @@ sap.ui.define([
         },
 
         onEdit() {
-            const oViewModel = this.getModel("view");
+            this._setEditable(true);
+        },
 
-            oViewModel.setProperty("/editable", true);
+        onSave() {
+            console.log("Saving Data...");
+            const oContext = this.getView().getBindingContext("odata");
+
+            if(!Helper.validateVehicleData(oContext.getObject(), this)) return;
+
+            this._setEditable(false);
         },
 
         onCancel() {
-            const oViewModel = this.getModel("view");
+            const oModel = this.getModel("odata");
+            const oContext = this.getView().getBindingContext("odata");
 
-            oViewModel.setProperty("/editable", false);
+            if(oContext) {
+                oModel.resetChanges([oContext.getPath()]);
+            }
+
+            this._setEditable(false);
         },
 
         onConfirmationMessageBoxPress() {
@@ -66,7 +82,7 @@ sap.ui.define([
 
         onDelete() {
             const oModel = this.getModel("odata");
-            const oContext = this.getView().getObjectBinding("odata").getBoundContext();
+            const oContext = this.getView().getBindingContext("odata");
 
             oContext.delete();
 

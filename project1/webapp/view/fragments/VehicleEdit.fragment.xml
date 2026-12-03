@@ -23,14 +23,14 @@
         <Input
             id="inputYear"
             type="Number"
-            value="{path: 'odata>Year', type: 'sap.ui.model.odata.type.Int32'}" />
+            value="{path: 'odata>Year', type: 'sap.ui.model.type.Integer', formatOptions: {groupingEnabled: false}}" />
 
         <Label text="{i18n>mileage}" labelFor="inputMileage" />
         <Input
             id="inputMileage"
             type="Number"
             description="km"
-            value="{path: 'odata>Mileage', type: 'sap.ui.model.odata.type.Int32'}" />
+            value="{path: 'odata>Mileage', type: 'sap.ui.model.type.Integer', formatOptions: {groupingEnabled: false}}" />
 
         <Label text="{i18n>color}" labelFor="inputColor" />
         <Input id="inputColor" value="{odata>Color}" />
@@ -56,7 +56,7 @@
             id="inputEngineCapacity"
             type="Number"
             description="L"
-            value="{path: 'odata>EngineCapacity', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 3, scale: 2}}" />
+            value="{path: 'odata>EngineCapacity', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 5, scale: 2}}" />
 
         <core:Title text="{i18n>titleCondition}" />
 
