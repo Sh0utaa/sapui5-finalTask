@@ -1,7 +1,10 @@
 sap.ui.define([
     "project1/controller/BaseController",
-    "sap/ui/core/routing/History"
-], (BaseController, History) => {
+    "sap/ui/core/routing/History",
+    "project1/utils/Helper",
+    "sap/m/MessageBox",
+    "sap/m/MessageToast"
+], (BaseController, History, Helper, MessageBox, MessageToast) => {
     "use strict";
 
     return BaseController.extend("project1.controller.Auction", {
@@ -32,6 +35,29 @@ sap.ui.define([
             } else {
                 this.getOwnerComponent().getRouter().navTo("home", {}, true);
             }
+        },
+
+
+        onConfirmationMessageBoxPress() {
+            Helper.confirm(() => this.onDelete(), this.getText("deletionConfirmationSingle"));
+        },
+
+        onDelete() {
+            const oModel = this.getModel("odata");
+            const oContext = this.getView().getObjectBinding("odata").getBoundContext();
+
+            oContext.delete();
+
+            oModel.submitChanges({
+                success: () => {
+                    MessageToast.show(this.getText("auctionDeletionSuccess"));
+                    this.onNavBack();
+                },
+                error: (oError) => {
+                    MessageBox.error(this.getText("auctionDeletetionError"));
+                    console.error(oError);
+                }
+            });
         }
     });
 });

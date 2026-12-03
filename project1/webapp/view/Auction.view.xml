@@ -31,7 +31,7 @@
                 </uxap:snappedContent>
                 <uxap:actions>
                     <Button icon="sap-icon://edit" />
-                    <Button icon="sap-icon://delete" />
+                    <Button icon="sap-icon://delete" press="onConfirmationMessageBoxPress" />
                 </uxap:actions>
             </uxap:ObjectPageDynamicHeaderTitle>
         </uxap:headerTitle>
@@ -57,7 +57,7 @@
                         state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
                 </VBox>
                 <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
-                    <Label text="{i18n>auctionEnds}" />
+                    <Label text="{i18n>auctionEnd}" />
                     <Text text="{
                         path: 'odata>AuctionEnd',
                         type: 'sap.ui.model.type.DateTime',
