@@ -31,7 +31,7 @@
                 </uxap:snappedContent>
                 <uxap:actions>
                     <Button icon="sap-icon://edit" />
-                    <Button icon="sap-icon://delete" />
+                    <Button icon="sap-icon://delete" press="onConfirmationMessageBoxPress" />
                 </uxap:actions>
             </uxap:ObjectPageDynamicHeaderTitle>
         </uxap:headerTitle>
