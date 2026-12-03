@@ -1,0 +1,78 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <f:SimpleForm
+        id="vehicleEditForm"
+        editable="true"
+        layout="ColumnLayout"
+        columnsM="2"
+        columnsL="2"
+        columnsXL="3">
+
+        <core:Title text="{i18n>titleVehicleInfo}" />
+
+        <Label text="{i18n>vehicleId}" />
+        <Text id="textListingId" text="{odata>ListingID}" />
+
+        <Label text="{i18n>vin}" />
+        <Text id="textVin" text="{odata>VIN}" />
+
+        <Label text="{i18n>year}" labelFor="inputYear" />
+        <Input
+            id="inputYear"
+            type="Number"
+            value="{path: 'odata>Year', type: 'sap.ui.model.odata.type.Int32'}" />
+
+        <Label text="{i18n>mileage}" labelFor="inputMileage" />
+        <Input
+            id="inputMileage"
+            type="Number"
+            description="km"
+            value="{path: 'odata>Mileage', type: 'sap.ui.model.odata.type.Int32'}" />
+
+        <Label text="{i18n>color}" labelFor="inputColor" />
+        <Input id="inputColor" value="{odata>Color}" />
+
+        <core:Title text="{i18n>titleEngine}" />
+
+        <Label text="{i18n>fuelType}" labelFor="selectFuelType" />
+        <Select id="selectFuelType" selectedKey="{odata>FuelType}">
+            <core:Item key="Petrol" text="Petrol" />
+            <core:Item key="Diesel" text="Diesel" />
+            <core:Item key="Hybrid" text="Hybrid" />
+            <core:Item key="Electric" text="Electric" />
+        </Select>
+
+        <Label text="{i18n>transmission}" labelFor="selectTransmission" />
+        <Select id="selectTransmission" selectedKey="{odata>Transmission}">
+            <core:Item key="Automatic" text="Automatic" />
+            <core:Item key="Manual" text="Manual" />
+        </Select>
+
+        <Label text="{i18n>engineCapacity}" labelFor="inputEngineCapacity" />
+        <Input
+            id="inputEngineCapacity"
+            type="Number"
+            description="L"
+            value="{path: 'odata>EngineCapacity', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 3, scale: 2}}" />
+
+        <core:Title text="{i18n>titleCondition}" />
+
+        <Label text="{i18n>primaryDamage}" labelFor="inputPrimaryDamage" />
+        <Input id="inputPrimaryDamage" value="{odata>PrimaryDamage}" />
+
+        <Label text="{i18n>secondaryDamage}" labelFor="inputSecondaryDamage" />
+        <Input id="inputSecondaryDamage" value="{odata>SecondaryDamage}" />
+
+        <Label text="{i18n>runsAndDrives}" labelFor="switchRunsAndDrives" />
+        <Switch
+            id="switchRunsAndDrives"
+            state="{odata>RunsAndDrives}"
+            customTextOn="{i18n>yes}"
+            customTextOff="{i18n>no}" />
+
+    </f:SimpleForm>
+
+</core:FragmentDefinition>

@@ -31,7 +31,7 @@
                         state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
                 </uxap:snappedContent>
                 <uxap:actions>
-                    <Button icon="sap-icon://edit" press=".onEdit" enabled="{= ${view>/editable} ? false : true }" />
+                    <Button icon="sap-icon://edit" press=".onEdit" enabled="{= !${view>/editable}}" />
                     <Button icon="sap-icon://delete" press="onConfirmationMessageBoxPress" />
                 </uxap:actions>
             </uxap:ObjectPageDynamicHeaderTitle>
@@ -77,55 +77,12 @@
             <uxap:ObjectPageSection title="Vehicle" titleUppercase="false">
                 <uxap:subSections>
                     <uxap:ObjectPageSubSection>
-                        <f:SimpleForm
-                            editable="false"
-                            layout="ColumnLayout"
-                            columnsM="2"
-                            columnsL="2"
-                            columnsXL="3">
-
-                            <core:Title text="{i18n>titleVehicleInfo}" />
-
-                            <Label text="{i18n>vehicleId}" />
-                            <Text text="{odata>ListingID}" />
-
-                            <Label text="{i18n>vin}" />
-                            <Text text="{odata>VIN}" />
-
-                            <Label text="{i18n>year}" />
-                            <Text text="{odata>Year}" />
-
-                            <Label text="{i18n>mileage}" />
-                            <Text text="{odata>Mileage} km" />
-
-                            <Label text="{i18n>color}" />
-                            <Text text="{odata>Color}" />
-
-                            <core:Title text="{i18n>titleEngine}" />
-
-                            <Label text="{i18n>fuelType}" />
-                            <Text text="{odata>FuelType}" />
-
-                            <Label text="{i18n>transmission}" />
-                            <Text text="{odata>Transmission}" />
-
-                            <Label text="{i18n>engineCapacity}" />
-                            <Text text="{odata>EngineCapacity} L" />
-
-                            <core:Title text="{i18n>titleCondition}" />
-
-                            <Label text="{i18n>primaryDamage}" />
-                            <Text text="{odata>PrimaryDamage}" />
-
-                            <Label text="{i18n>secondaryDamage}" />
-                            <Text text="{odata>SecondaryDamage}" />
-
-                            <Label text="{i18n>runsAndDrives}" />
-                            <ObjectStatus
-                                text="{= ${odata>RunsAndDrives} ? 'Yes' : 'No'}"
-                                state="{= ${odata>RunsAndDrives} ? 'Success' : 'Error'}" />
-
-                        </f:SimpleForm>
+                        <VBox visible="{= !${view>/editable}}" >
+                            <core:Fragment fragmentName="project1.view.fragments.VehicleDisplay" type="XML"/> 
+                        </VBox>
+                        <VBox visible="{= ${view>/editable}}">
+                            <core:Fragment fragmentName="project1.view.fragments.VehicleEdit" type="XML"/> 
+                        </VBox>
                     </uxap:ObjectPageSubSection>
                 </uxap:subSections>
             </uxap:ObjectPageSection>

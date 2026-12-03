@@ -1,0 +1,54 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+        <f:SimpleForm
+            editable="false"
+            layout="ColumnLayout"
+            columnsM="2"
+            columnsL="2"
+            columnsXL="3">
+
+            <core:Title text="{i18n>titleVehicleInfo}" />
+
+            <Label text="{i18n>vehicleId}" />
+            <Text text="{odata>ListingID}" />
+
+            <Label text="{i18n>vin}" />
+            <Text text="{odata>VIN}" />
+
+            <Label text="{i18n>year}" />
+            <Text text="{odata>Year}" />
+
+            <Label text="{i18n>mileage}" />
+            <Text text="{odata>Mileage} km" />
+
+            <Label text="{i18n>color}" />
+            <Text text="{odata>Color}" />
+
+            <core:Title text="{i18n>titleEngine}" />
+
+            <Label text="{i18n>fuelType}" />
+            <Text text="{odata>FuelType}" />
+
+            <Label text="{i18n>transmission}" />
+            <Text text="{odata>Transmission}" />
+
+            <Label text="{i18n>engineCapacity}" />
+            <Text text="{odata>EngineCapacity} L" />
+
+            <core:Title text="{i18n>titleCondition}" />
+
+            <Label text="{i18n>primaryDamage}" />
+            <Text text="{odata>PrimaryDamage}" />
+
+            <Label text="{i18n>secondaryDamage}" />
+            <Text text="{odata>SecondaryDamage}" />
+
+            <Label text="{i18n>runsAndDrives}" />
+            <ObjectStatus
+                text="{= ${odata>RunsAndDrives} ? 'Yes' : 'No'}"
+                state="{= ${odata>RunsAndDrives} ? 'Success' : 'Error'}" />
+
+        </f:SimpleForm>
+</core:FragmentDefinition>
