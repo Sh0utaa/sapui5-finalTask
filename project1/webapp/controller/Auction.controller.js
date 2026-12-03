@@ -1,10 +1,11 @@
 sap.ui.define([
     "project1/controller/BaseController",
-    "sap/ui/core/routing/History",
     "project1/utils/Helper",
+    "sap/ui/model/json/JSONModel",
+    "sap/ui/core/routing/History",
     "sap/m/MessageBox",
     "sap/m/MessageToast"
-], (BaseController, History, Helper, MessageBox, MessageToast) => {
+], (BaseController, Helper, JSONModel, History, MessageBox, MessageToast) => {
     "use strict";
 
     return BaseController.extend("project1.controller.Auction", {
@@ -12,6 +13,14 @@ sap.ui.define([
             const oRouter = this.getOwnerComponent().getRouter();
 
             oRouter.getRoute("auction").attachMatched(this.onRouteMatched, this);
+
+            const oModel = new JSONModel();
+
+            oModel.setData({
+                editable: false
+            });
+
+            this.getView().setModel(oModel, "view");
         },
 
         onRouteMatched(oEvent) {
@@ -37,6 +46,17 @@ sap.ui.define([
             }
         },
 
+        onEdit() {
+            const oViewModel = this.getModel("view");
+
+            oViewModel.setProperty("/editable", true);
+        },
+
+        onCancel() {
+            const oViewModel = this.getModel("view");
+
+            oViewModel.setProperty("/editable", false);
+        },
 
         onConfirmationMessageBoxPress() {
             Helper.confirm(() => this.onDelete(), this.getText("deletionConfirmationSingle"));

@@ -9,7 +9,8 @@
     <uxap:ObjectPageLayout
         upperCaseAnchorBar="false"
         showTitleInHeaderContent="true"
-        useIconTabBar="true" >
+        useIconTabBar="true"
+        showFooter="{view>/editable}">
 
         <uxap:headerTitle>
             <uxap:ObjectPageDynamicHeaderTitle>
@@ -30,7 +31,7 @@
                         state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
                 </uxap:snappedContent>
                 <uxap:actions>
-                    <Button icon="sap-icon://edit" />
+                    <Button icon="sap-icon://edit" press=".onEdit" enabled="{= ${view>/editable} ? false : true }" />
                     <Button icon="sap-icon://delete" press="onConfirmationMessageBoxPress" />
                 </uxap:actions>
             </uxap:ObjectPageDynamicHeaderTitle>
@@ -164,5 +165,14 @@
             </uxap:ObjectPageSection>
 
         </uxap:sections>
+
+        <uxap:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button text="{i18n>save}" type="Emphasized" press=".onSave"/>
+                <Button text="{i18n>cancel}" press=".onCancel"/>
+            </OverflowToolbar>
+        </uxap:footer>
+
     </uxap:ObjectPageLayout>
 </mvc:View>
