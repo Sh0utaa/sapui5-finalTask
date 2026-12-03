@@ -24,7 +24,7 @@ sap.ui.define([
             const oContext = oItem.getBindingContext("odata");
 
             oRouter.navTo("auction", {
-                vehicleId: oContext.getProperty("ListingID")
+                vehicleID: oContext.getProperty("ListingID")
             });
         },
 

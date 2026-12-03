@@ -1,5 +1,157 @@
-<xml:View
+<mvc:View
+    controllerName="project1.controller.Auction"
     xmlns="sap.m"
-    xmlns:mvc="sap.ui.core.mvc">
-    
-</xml:View>
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <uxap:ObjectPageLayout
+        upperCaseAnchorBar="false"
+        showTitleInHeaderContent="true"
+        useIconTabBar="true" >
+
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:heading>
+                    <HBox alignItems="Center" >
+                        <Button
+                            icon="sap-icon://nav-back"
+                            type="Transparent"
+                            press=".onNavBack"
+                            tooltip="Back"
+                            class="sapUiTinyMarginEnd" />
+                        <Title text="{odata>Year} {odata>Make} {odata>Model}" />
+                    </HBox>
+                </uxap:heading>
+                <uxap:snappedContent>
+                    <ObjectStatus
+                        text="{odata>Status}"
+                        state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
+                </uxap:snappedContent>
+                <uxap:actions>
+                    <Button icon="sap-icon://edit" />
+                    <Button icon="sap-icon://delete" />
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:headerContent>
+            <FlexBox wrap="Wrap" alignItems="Start">
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <Label text="Current Bid" />
+                    <ObjectNumber
+                        number="{odata>CurrentBid}"
+                        unit="EUR"
+                        emphasized="true"
+                        state="Success" />
+                </VBox>
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <Label text="Starting Price" />
+                    <ObjectNumber number="{odata>StartingPrice}" unit="EUR" />
+                </VBox>
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <Label text="Status" />
+                    <ObjectStatus
+                        text="{odata>Status}"
+                        state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
+                </VBox>
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <Label text="Auction Ends" />
+                    <Text text="{
+                        path: 'odata>AuctionEnd',
+                        type: 'sap.ui.model.type.DateTime',
+                        formatOptions: { style: 'medium' }
+                    }" />
+                </VBox>
+                <VBox class="sapUiSmallMarginBottom">
+                    <Label text="Location" />
+                    <Text text="{odata>Location}" />
+                </VBox>
+            </FlexBox>
+        </uxap:headerContent>
+
+        <uxap:sections>
+
+            <uxap:ObjectPageSection title="Vehicle" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <f:SimpleForm
+                            editable="false"
+                            layout="ColumnLayout"
+                            columnsM="2"
+                            columnsL="2"
+                            columnsXL="3">
+
+                            <core:Title text="Info" />
+                            <Label text="{i18n>vehicleId}" />
+                            <Text text="{odata>ListingID}" />
+                            <Label text="VIN" />
+                            <Text text="{odata>VIN}" />
+                            <Label text="Year" />
+                            <Text text="{odata>Year}" />
+                            <Label text="Mileage" />
+                            <Text text="{odata>Mileage} km" />
+                            <Label text="Color" />
+                            <Text text="{odata>Color}" />
+
+                            <core:Title text="Engine" />
+                            <Label text="Fuel Type" />
+                            <Text text="{odata>FuelType}" />
+                            <Label text="Transmission" />
+                            <Text text="{odata>Transmission}" />
+                            <Label text="Engine Capacity" />
+                            <Text text="{odata>EngineCapacity} L" />
+
+                            <core:Title text="Condition" />
+                            <Label text="Primary Damage" />
+                            <Text text="{odata>PrimaryDamage}" />
+                            <Label text="Secondary Damage" />
+                            <Text text="{odata>SecondaryDamage}" />
+                            <Label text="Runs and Drives" />
+                            <ObjectStatus
+                                text="{= ${odata>RunsAndDrives} ? 'Yes' : 'No'}"
+                                state="{= ${odata>RunsAndDrives} ? 'Success' : 'Error'}" />
+
+                        </f:SimpleForm>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection title="Bids" titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <Table
+                            items="{
+                                path: 'odata>Bids',
+                                sorter: { path: 'BidDate', descending: true }
+                            }"
+                            noDataText="No bids yet">
+                            <columns>
+                                <Column><Text text="Bidder" /></Column>
+                                <Column hAlign="End"><Text text="Amount" /></Column>
+                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Date" />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{odata>BidderName}" />
+                                        <ObjectNumber number="{odata>BidAmount}" unit="EUR" />
+                                        <Text text="{
+                                            path: 'odata>BidDate',
+                                            type: 'sap.ui.model.type.DateTime',
+                                            formatOptions: { style: 'medium' }
+                                        }" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+</mvc:View>

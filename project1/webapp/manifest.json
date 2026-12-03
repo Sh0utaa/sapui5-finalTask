@@ -98,7 +98,7 @@
         },
         {
           "name": "auction",
-          "pattern": "auction/{vehicleId}",
+          "pattern": "auction/{vehicleID}",
           "target": "TargetAuction"
         }
       ],
