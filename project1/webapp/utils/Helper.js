@@ -20,6 +20,9 @@ sap.ui.define([
             const iMin = 5;
             const iMax = 50;
 
+            const iMinYear = 1900;
+            const iMaxYear = new Date().getFullYear();
+
             const oInputIDs = {
                 Year: "inputYear",
                 Mileage: "inputMileage",
@@ -51,6 +54,16 @@ sap.ui.define([
                 return false;
             }
 
+            const iYear = oData.Year;
+            if(iYear < iMinYear) {
+                MessageBox.error(oController.getText("oldVehicleYearError", [iMinYear]));
+                return false;
+            } else if(iYear > iMaxYear) {
+                MessageBox.error(oController.getText("futureVehicleYearError"));
+                return false;
+            }
+
+            console.log(oData);
             return true;
         }
     };
