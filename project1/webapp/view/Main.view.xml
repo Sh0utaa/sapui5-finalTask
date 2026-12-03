@@ -31,15 +31,8 @@
                     press=".onPress"
                     title="{odata>Make} {odata>Model}"
                     intro="{odata>Year}"
-                    number="{
-                        parts: [
-                            { path: 'odata>CurrentBid' },
-                            { value: 'EUR' }
-                        ],
-                        type: 'sap.ui.model.type.Currency',
-                        formatOptions: { showMeasure: false }
-                    }"
-                    numberUnit="EUR">
+                    number="{odata>CurrentBid}"
+                    numberUnit="{odata>Currency}">
                     <attributes>
                         <ObjectAttribute
                             title="{i18n>location}"

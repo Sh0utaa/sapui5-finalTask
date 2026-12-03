@@ -39,25 +39,25 @@
         <uxap:headerContent>
             <FlexBox wrap="Wrap" alignItems="Start">
                 <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
-                    <Label text="Current Bid" />
+                    <Label text="{i18n>currentBid}" />
                     <ObjectNumber
                         number="{odata>CurrentBid}"
-                        unit="EUR"
+                        unit="{odata>Currency}"
                         emphasized="true"
                         state="Success" />
                 </VBox>
                 <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
-                    <Label text="Starting Price" />
+                    <Label text="{i18n>startingPrice}" />
                     <ObjectNumber number="{odata>StartingPrice}" unit="EUR" />
                 </VBox>
                 <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
-                    <Label text="Status" />
+                    <Label text="{i18n>status}" />
                     <ObjectStatus
                         text="{odata>Status}"
                         state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
                 </VBox>
                 <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
-                    <Label text="Auction Ends" />
+                    <Label text="{i18n>auctionEnds}" />
                     <Text text="{
                         path: 'odata>AuctionEnd',
                         type: 'sap.ui.model.type.DateTime',
@@ -65,7 +65,7 @@
                     }" />
                 </VBox>
                 <VBox class="sapUiSmallMarginBottom">
-                    <Label text="Location" />
+                    <Label text="{i18n>location}" />
                     <Text text="{odata>Location}" />
                 </VBox>
             </FlexBox>
@@ -83,32 +83,43 @@
                             columnsL="2"
                             columnsXL="3">
 
-                            <core:Title text="Info" />
+                            <core:Title text="{i18n>titleVehicleInfo}" />
+
                             <Label text="{i18n>vehicleId}" />
                             <Text text="{odata>ListingID}" />
-                            <Label text="VIN" />
+
+                            <Label text="{i18n>vin}" />
                             <Text text="{odata>VIN}" />
-                            <Label text="Year" />
+
+                            <Label text="{i18n>year}" />
                             <Text text="{odata>Year}" />
-                            <Label text="Mileage" />
+
+                            <Label text="{i18n>mileage}" />
                             <Text text="{odata>Mileage} km" />
-                            <Label text="Color" />
+
+                            <Label text="{i18n>color}" />
                             <Text text="{odata>Color}" />
 
-                            <core:Title text="Engine" />
-                            <Label text="Fuel Type" />
+                            <core:Title text="{i18n>titleEngine}" />
+
+                            <Label text="{i18n>fuelType}" />
                             <Text text="{odata>FuelType}" />
-                            <Label text="Transmission" />
+
+                            <Label text="{i18n>transmission}" />
                             <Text text="{odata>Transmission}" />
-                            <Label text="Engine Capacity" />
+
+                            <Label text="{i18n>engineCapacity}" />
                             <Text text="{odata>EngineCapacity} L" />
 
-                            <core:Title text="Condition" />
-                            <Label text="Primary Damage" />
+                            <core:Title text="{i18n>titleCondition}" />
+
+                            <Label text="{i18n>primaryDamage}" />
                             <Text text="{odata>PrimaryDamage}" />
-                            <Label text="Secondary Damage" />
+
+                            <Label text="{i18n>secondaryDamage}" />
                             <Text text="{odata>SecondaryDamage}" />
-                            <Label text="Runs and Drives" />
+
+                            <Label text="{i18n>runsAndDrives}" />
                             <ObjectStatus
                                 text="{= ${odata>RunsAndDrives} ? 'Yes' : 'No'}"
                                 state="{= ${odata>RunsAndDrives} ? 'Success' : 'Error'}" />
@@ -118,7 +129,7 @@
                 </uxap:subSections>
             </uxap:ObjectPageSection>
 
-            <uxap:ObjectPageSection title="Bids" titleUppercase="false">
+            <uxap:ObjectPageSection title="{i18n>titleBids}" titleUppercase="false">
                 <uxap:subSections>
                     <uxap:ObjectPageSubSection>
                         <Table
@@ -126,12 +137,12 @@
                                 path: 'odata>Bids',
                                 sorter: { path: 'BidDate', descending: true }
                             }"
-                            noDataText="No bids yet">
+                            noDataText="{i18n>noDataText}">
                             <columns>
-                                <Column><Text text="Bidder" /></Column>
-                                <Column hAlign="End"><Text text="Amount" /></Column>
+                                <Column><Text text="{i18n>bidder}" /></Column>
+                                <Column hAlign="End"><Text text="{i18n>amount}" /></Column>
                                 <Column minScreenWidth="Tablet" demandPopin="true">
-                                    <Text text="Date" />
+                                    <Text text="{i18n>date}" />
                                 </Column>
                             </columns>
                             <items>
