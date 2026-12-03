@@ -27,6 +27,8 @@ sap.ui.define([
             const sVehicleID = oEvent.getParameter("arguments").vehicleID;
             const sPath = `/VehicleListings(${sVehicleID})`;
 
+            this.getModel("view").setProperty("/editable", false);
+
             this.getView().bindElement({
                 path: sPath,
                 model: "odata",
