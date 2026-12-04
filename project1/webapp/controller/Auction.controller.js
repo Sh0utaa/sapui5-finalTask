@@ -25,7 +25,7 @@ sap.ui.define([
         },
 
         onRouteMatched(oEvent) {
-            this.getView("appView").setProperty("/layout", "TwoColumnsMidExpanded");
+            this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
             const sVehicleID = oEvent.getParameter("arguments").vehicleID;
             const sPath = `/VehicleListings(${sVehicleID})`;
 
