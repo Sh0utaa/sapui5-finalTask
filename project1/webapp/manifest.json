@@ -97,14 +97,14 @@
           "target": "TargetMain" 
         },
         {
-          "name": "auction",
-          "pattern": "auction/{vehicleID}",
-          "target": "TargetAuction"
-        },
-        {
           "name": "auctionCreate",
           "pattern": "auction/new",
           "target": "TargetCreateAuction"
+        },
+        {
+          "name": "auction",
+          "pattern": "auction/{vehicleID}",
+          "target": "TargetAuction"
         }
       ],
       "targets": {
