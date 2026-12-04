@@ -19,6 +19,11 @@ sap.ui.define([
             });
 
             this.getView().setModel(oModel, "view");
+
+            // reset layout
+            this.getRouter().getRoute("home").attachMatched(() => {
+                this.getModel("appView").setProperty("/layout", "OneColumn");
+            });
         },
 
         onSearch(oEvent) {
@@ -42,12 +47,14 @@ sap.ui.define([
             const oItem = oEvent.getSource();
             const oContext = oItem.getBindingContext("odata");
 
+            this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
             this.getRouter().navTo("auction", {
                 vehicleID: oContext.getProperty("ListingID")
             });
         },
 
         onCreate() {
+            this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
             this.getRouter().navTo("auctionCreate");
         },
 

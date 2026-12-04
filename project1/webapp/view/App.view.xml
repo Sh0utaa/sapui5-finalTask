@@ -1,7 +1,7 @@
 <mvc:View controllerName="project1.controller.App"
     displayBlock="true"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <App id="app">
-    </App>
+    height="100%"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc">
+    <f:FlexibleColumnLayout id="layout" layout="{appView>/layout}" backgroundDesign="Solid" />
 </mvc:View>
