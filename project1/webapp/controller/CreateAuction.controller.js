@@ -15,25 +15,6 @@ sap.ui.define([
             const oModel = this.getModel("odata");
             // const oContext = oModel.createEntry("/VehicleListings");
             const oContext = oModel.createEntry("/VehicleListings", {
-                properties: {
-                    VIN: "WBA3A5C51CF256789",          
-                    Make: "BMW",
-                    Model: "320d",
-                    Year: 2018,
-                    Mileage: 145000,
-                    Color: "Black",
-                    FuelType: "Diesel",
-                    Transmission: "Automatic",
-                    EngineCapacity: "2.00",            
-                    PrimaryDamage: "Front end",
-                    SecondaryDamage: "Scratches",
-                    RunsAndDrives: true,
-                    StartingPrice: "4500.00",          
-                    AuctionStart: new Date(Date.UTC(2026, 11, 10)),
-                    AuctionEnd: new Date(Date.UTC(2026, 11, 20)),
-                    Location: "Wroclaw",
-                    Status: "Active"
-                },
                 success: (oCreated) => {
                     MessageToast.show(this.getText("auctionConfirmation", [this.getText("created")]));
 
@@ -60,6 +41,9 @@ sap.ui.define([
             const oContext = this.getView().getBindingContext("odata");
 
             if(!Helper.validateAuctionData(oContext.getObject(), this, "--create")) return;
+
+            const fStartingPrice = parseFloat(oContext.getProperty("StartingPrice"));
+            oModel.setProperty("CurrentBid", fStartingPrice, oContext);
 
             oModel.submitChanges();
         }
