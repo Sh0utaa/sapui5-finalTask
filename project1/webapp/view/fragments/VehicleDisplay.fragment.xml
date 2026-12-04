@@ -17,6 +17,12 @@
             <Label text="{i18n>vin}" />
             <Text text="{odata>VIN}" />
 
+            <Label text="{i18n>make}" />
+            <Text text="{odata>Make}" />
+
+            <Label text="{i18n>model}" />
+            <Text text="{odata>Model}" />
+
             <Label text="{i18n>year}" />
             <Text text="{odata>Year}" />
 

@@ -58,6 +58,10 @@
                         state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
                 </VBox>
                 <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <Label text="{i18n>auctionStart}" />
+                    <Text text="{path: 'odata>AuctionStart', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
+                </VBox>
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
                     <Label text="{i18n>auctionEnd}" />
                     <Text text="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
                 </VBox>

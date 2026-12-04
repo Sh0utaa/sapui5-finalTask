@@ -24,12 +24,18 @@ sap.ui.define([
             const iMaxYear = new Date().getFullYear();
 
             const oInputIDs = {
+                Make: "inputMake",
+                Model: "inputModel",
                 Year: "inputYear",
                 Mileage: "inputMileage",
                 Color: "inputColor",
                 EngineCapacity: "inputEngineCapacity",
                 PrimaryDamage: "inputPrimaryDamage",
-                SecondaryDamage: "inputSecondaryDamage"
+                SecondaryDamage: "inputSecondaryDamage",
+                StartingPrice: "inputStartingPrice",
+                AuctionStart: "pickerAuctionStart",
+                AuctionEnd: "pickerAuctionEnd",
+                Location: "inputLocation"
             };
 
             const aKeys = Object.keys(oInputIDs);

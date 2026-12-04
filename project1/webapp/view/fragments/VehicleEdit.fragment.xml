@@ -19,6 +19,12 @@
         <Label text="{i18n>vin}" />
         <Text id="textVin" text="{odata>VIN}" />
 
+        <Label text="{i18n>make}" />
+        <Input id="inputMake" required="true" value="{odata>Make}" />
+
+        <Label text="{i18n>model}" />
+        <Input id="inputModel" required="true" value="{odata>Model}" />
+
         <Label text="{i18n>year}" labelFor="inputYear" />
         <Input
             id="inputYear"
@@ -84,6 +90,12 @@
             required="true"
             description="{odata>Currency}"
             value="{path: 'odata>StartingPrice', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 12, scale: 2, nullable: false}}" />
+
+        <Label text="{i18n>auctionStart}" labelFor="pickerAuctionStart" />
+        <DatePicker
+            id="pickerAuctionStart"
+            required="true"
+            value="{path: 'odata>AuctionStart', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
 
         <Label text="{i18n>auctionEnd}" labelFor="pickerAuctionEnd" />
         <DatePicker
