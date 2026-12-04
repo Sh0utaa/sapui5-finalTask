@@ -17,7 +17,7 @@ sap.ui.define([
         },
 
         validateVehicleData(oData, oController) {
-            const iMin = 5;
+            const iMin = 2;
             const iMax = 50;
 
             const iMinYear = 1900;
@@ -38,12 +38,19 @@ sap.ui.define([
                 Location: "inputLocation"
             };
 
+            const aOptionalKeys = ["SecondaryDamage"];
+
             const aKeys = Object.keys(oInputIDs);
 
             let bIsValid = true;
             for(let i = 0; i < aKeys.length; i++) {
                 const sProductKey = aKeys[i];
                 const oInput = oController.byId(oInputIDs[sProductKey]);
+
+                if(aOptionalKeys.includes(sProductKey)) {
+                    oInput.setValueState("None");
+                    continue;
+                }
 
                 if(!(sProductKey in oData) || oData[sProductKey] === "") {
                     oInput.setValueState("Error");
@@ -57,6 +64,18 @@ sap.ui.define([
 
             if(!bIsValid) {
                 MessageBox.error(oController.getText("emptyVehicleValues"));
+                return false;
+            }
+
+            const sMake = (oData.Make || "").trim();
+            if(sMake.length < iMin || sMake.length > iMax) {
+                MessageBox.error(oController.getText("lengthValidation", [oController.getText("make"), iMin, iMax]));
+                return false;
+            }
+
+            const sModel = (oData.Model || "").trim();
+            if(sModel.length < iMin || sModel.length > iMax) {
+                MessageBox.error(oController.getText("lengthValidation", [oController.getText("model"), iMin, iMax]));
                 return false;
             }
 
@@ -78,25 +97,25 @@ sap.ui.define([
                 return false;
             } else if(iMileage < 0) {
                 MessageBox.error(oController.getText("negativeValueError", [oController.getText("mileage")]));
-                return false; 
+                return false;
             }
 
             const sColor = (oData.Color || "").trim();
-            if(sColor.length < iMin || sColor > iMax) {
+            if(sColor.length < iMin || sColor.length > iMax) {
                 MessageBox.error(oController.getText("lengthValidation", [oController.getText("color"), iMin, iMax]));
-                return false; 
+                return false;
             }
 
             const sPrimaryDamage = (oData.PrimaryDamage || "").trim();
-            if(sPrimaryDamage.length < iMin || sPrimaryDamage > iMax) {
+            if(sPrimaryDamage.length < iMin || sPrimaryDamage.length > iMax) {
                 MessageBox.error(oController.getText("lengthValidation", [oController.getText("primaryDamage"), iMin, iMax]));
-                return false; 
+                return false;
             }
 
             const sSecondaryDamage = (oData.SecondaryDamage || "").trim();
-            if(sSecondaryDamage.length < iMin || sSecondaryDamage > iMax) {
+            if(sSecondaryDamage !== "" && (sSecondaryDamage.length < iMin || sSecondaryDamage.length > iMax)) {
                 MessageBox.error(oController.getText("lengthValidation", [oController.getText("secondaryDamage"), iMin, iMax]));
-                return false; 
+                return false;
             }
 
             const dEngineCapacity = oData.EngineCapacity;
@@ -105,7 +124,41 @@ sap.ui.define([
                 return false;
             } else if(dEngineCapacity < 0) {
                 MessageBox.error(oController.getText("negativeValueError", [oController.getText("engineCapacity")]));
-                return;
+                return false;
+            }
+
+            const fStartingPrice = oData.StartingPrice;
+            if(fStartingPrice == null || isNaN(fStartingPrice)) {
+                MessageBox.error(oController.getText("validValueError", [oController.getText("startingPrice")]));
+                return false;
+            } else if(fStartingPrice < 0) {
+                MessageBox.error(oController.getText("negativeValueError", [oController.getText("startingPrice")]));
+                return false;
+            }
+
+            const oAuctionStartDP = oController.byId("pickerAuctionStart");
+            const dAuctionStart = new Date(oData.AuctionStart);
+            if(!oAuctionStartDP.isValidValue() || isNaN(dAuctionStart.getTime())) {
+                MessageBox.error(oController.getText("validateDate", [oController.getText("auctionStart")]));
+                return false;
+            }
+
+            const oAuctionEndDP = oController.byId("pickerAuctionEnd");
+            const dAuctionEnd = new Date(oData.AuctionEnd);
+            if(!oAuctionEndDP.isValidValue() || isNaN(dAuctionEnd.getTime())) {
+                MessageBox.error(oController.getText("validateDate", [oController.getText("auctionEnd")]));
+                return false;
+            }
+
+            if(dAuctionEnd <= dAuctionStart) {
+                MessageBox.error(oController.getText("auctionDateOrderError"));
+                return false;
+            }
+
+            const sLocation = (oData.Location || "").trim();
+            if(sLocation.length < iMin || sLocation.length > iMax) {
+                MessageBox.error(oController.getText("lengthValidation", [oController.getText("location"), iMin, iMax]));
+                return false;
             }
 
             return true;

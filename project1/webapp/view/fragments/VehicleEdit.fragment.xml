@@ -73,7 +73,7 @@
         <Input id="inputPrimaryDamage" required="true" value="{odata>PrimaryDamage}" />
 
         <Label text="{i18n>secondaryDamage}" labelFor="inputSecondaryDamage" />
-        <Input id="inputSecondaryDamage" required="true" value="{odata>SecondaryDamage}" />
+        <Input id="inputSecondaryDamage" value="{odata>SecondaryDamage}" />
 
         <Label text="{i18n>runsAndDrives}" labelFor="switchRunsAndDrives" />
         <Switch
@@ -113,7 +113,7 @@
         <Label text="{i18n>status}" labelFor="selectStatus" />
         <Select id="selectStatus" required="true" selectedKey="{odata>Status}">
             <core:Item key="Active" text="{i18n>active}" />
-            <core:Item key="Closed" text="{i18n>closed}" />
+            <core:Item key="Ended" text="{i18n>ended}" />
             <core:Item key="Cancelled" text="{i18n>cancelled}" />
         </Select>
 
