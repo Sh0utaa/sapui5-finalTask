@@ -67,7 +67,7 @@ sap.ui.define([
                     MessageToast.show(this.getText("auctionConfirmation", [this.getText("edited")]));
                 },
                 error: (oError) => {
-                    MessageBox.error(this.getText("auctionEditError"));
+                    MessageBox.error(this.getText("auctionError", this.getText("editing")));
                     console.error(oError);
                 }
             });

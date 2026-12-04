@@ -29,6 +29,12 @@ sap.ui.define([
             });
         },
 
+        onCreate() {
+            const oRouter = this.getOwnerComponent().getRouter();
+
+            oRouter.navTo("auctionCreate");
+        },
+
         onConfirmationMessageBoxPress () {
             Helper.confirm(() => this.onDelete(), this.getText("deletionConfirmationMultiple"));
         },

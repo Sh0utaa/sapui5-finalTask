@@ -100,6 +100,11 @@
           "name": "auction",
           "pattern": "auction/{vehicleID}",
           "target": "TargetAuction"
+        },
+        {
+          "name": "auctionCreate",
+          "pattern": "auction/new",
+          "target": "TargetCreateAuction"
         }
       ],
       "targets": {
@@ -110,6 +115,10 @@
         "TargetAuction": {
           "id": "Auction",
           "name": "Auction"
+        },
+        "TargetCreateAuction": {
+          "id": "CreateAuction",
+          "name": "CreateAuction"
         }
       }
     },
