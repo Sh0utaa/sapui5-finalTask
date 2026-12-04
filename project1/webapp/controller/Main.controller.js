@@ -21,18 +21,15 @@ sap.ui.define([
 
         onPress(oEvent) {
             const oItem = oEvent.getSource();
-            const oRouter = this.getOwnerComponent().getRouter();
             const oContext = oItem.getBindingContext("odata");
 
-            oRouter.navTo("auction", {
+            this.getRouter().navTo("auction", {
                 vehicleID: oContext.getProperty("ListingID")
             });
         },
 
         onCreate() {
-            const oRouter = this.getOwnerComponent().getRouter();
-
-            oRouter.navTo("auctionCreate");
+            this.getRouter().navTo("auctionCreate");
         },
 
         onConfirmationMessageBoxPress () {

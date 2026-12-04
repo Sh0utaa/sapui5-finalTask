@@ -38,6 +38,10 @@ sap.ui.define([
                 Location: "inputLocation"
             };
 
+            if (sSuffix) {
+                oInputIDs.VIN = "inputVin";
+            }
+
             const aOptionalKeys = ["SecondaryDamage"];
 
             const aKeys = Object.keys(oInputIDs);
@@ -65,6 +69,15 @@ sap.ui.define([
             if(!bIsValid) {
                 MessageBox.error(oController.getText("emptyVehicleValues"));
                 return false;
+            }
+
+            if (sSuffix) {
+                const sVin = (oData.VIN || "").trim();
+
+                if (sVin.length !== 17) {
+                    MessageBox.error(oController.getText("invalidVin"));
+                    return false;
+                }
             }
 
             const sMake = (oData.Make || "").trim();

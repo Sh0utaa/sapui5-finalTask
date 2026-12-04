@@ -2,17 +2,14 @@ sap.ui.define([
     "project1/controller/BaseController",
     "project1/utils/Helper",
     "sap/ui/model/json/JSONModel",
-    "sap/ui/core/routing/History",
     "sap/m/MessageBox",
     "sap/m/MessageToast"
-], (BaseController, Helper, JSONModel, History, MessageBox, MessageToast) => {
+], (BaseController, Helper, JSONModel, MessageBox, MessageToast) => {
     "use strict";
 
     return BaseController.extend("project1.controller.Auction", {
         onInit() {
-            const oRouter = this.getOwnerComponent().getRouter();
-
-            oRouter.getRoute("auction").attachMatched(this.onRouteMatched, this);
+            this.getRouter().getRoute("auction").attachMatched(this.onRouteMatched, this);
 
             const oModel = new JSONModel();
 
@@ -43,13 +40,7 @@ sap.ui.define([
         },
 
         onNavBack() {
-            const sPreviousHash = History.getInstance().getPreviousHash();
-
-            if (sPreviousHash !== undefined) {
-                window.history.go(-1);
-            } else {
-                this.getOwnerComponent().getRouter().navTo("home", {}, true);
-            }
+            this.navBack();
         },
 
         onEdit() {
