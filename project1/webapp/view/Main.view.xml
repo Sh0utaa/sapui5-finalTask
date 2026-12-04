@@ -23,7 +23,7 @@
                 <ObjectListItem
                     type="Navigation"
                     press=".onPress"
-                    title="{odata>Make} {odata>Model}"
+                    title="{odata>MakeModel}"
                     intro="{odata>Year}"
                     number="{odata>CurrentBid}"
                     numberUnit="{odata>Currency}">

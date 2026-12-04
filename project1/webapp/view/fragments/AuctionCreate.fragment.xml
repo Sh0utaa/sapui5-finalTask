@@ -16,11 +16,8 @@
         <Label text="{i18n>vin}" labelFor="inputVin--create" />
         <Input id="inputVin--create" required="true" value="{odata>VIN}" />
 
-        <Label text="{i18n>make}" labelFor="inputMake--create" />
-        <Input id="inputMake--create" required="true" value="{odata>Make}" />
-
-        <Label text="{i18n>model}" labelFor="inputModel--create" />
-        <Input id="inputModel--create" required="true" value="{odata>Model}" />
+        <Label text="{i18n>makeModel}" labelFor="inputMakeModel--create" />
+        <Input id="inputMakeModel--create" required="true" value="{odata>MakeModel}" />
 
         <Label text="{i18n>year}" labelFor="inputYear--create" />
         <Input

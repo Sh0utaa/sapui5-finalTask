@@ -2,8 +2,7 @@
   {
     "ListingID": 1,
     "VIN": "4T1B11HK5JU123456",
-    "Make": "Toyota",
-    "Model": "Camry",
+    "MakeModel": "Toyota Camry",
     "Year": 2018,
     "Mileage": 84500,
     "FuelType": "Petrol",
@@ -24,8 +23,7 @@
   {
     "ListingID": 2,
     "VIN": "1HGCV1F34KA234567",
-    "Make": "Honda",
-    "Model": "Accord",
+    "MakeModel": "Honda Accord",
     "Year": 2019,
     "Mileage": 61200,
     "FuelType": "Petrol",
@@ -46,8 +44,7 @@
   {
     "ListingID": 3,
     "VIN": "1FTEW1EP5KFA34567",
-    "Make": "Ford",
-    "Model": "F-150",
+    "MakeModel": "Ford F-150",
     "Year": 2019,
     "Mileage": 102300,
     "FuelType": "Petrol",
@@ -68,8 +65,7 @@
   {
     "ListingID": 4,
     "VIN": "WBA8E9C50GK345678",
-    "Make": "BMW",
-    "Model": "328i",
+    "MakeModel": "BMW 328i",
     "Year": 2016,
     "Mileage": 96800,
     "FuelType": "Petrol",
@@ -90,8 +86,7 @@
   {
     "ListingID": 5,
     "VIN": "5YJ3E1EA7KF456789",
-    "Make": "Tesla",
-    "Model": "Model 3",
+    "MakeModel": "Tesla Model 3",
     "Year": 2019,
     "Mileage": 58700,
     "FuelType": "Electric",
@@ -112,8 +107,7 @@
   {
     "ListingID": 6,
     "VIN": "3VWDB7AJ9JM567890",
-    "Make": "Volkswagen",
-    "Model": "Jetta",
+    "MakeModel": "Volkswagen Jetta",
     "Year": 2018,
     "Mileage": 73400,
     "FuelType": "Diesel",
@@ -134,8 +128,7 @@
   {
     "ListingID": 7,
     "VIN": "JN8AY2NC1K9678901",
-    "Make": "Nissan",
-    "Model": "Rogue",
+    "MakeModel": "Nissan Rogue",
     "Year": 2020,
     "Mileage": 44100,
     "FuelType": "Petrol",
@@ -156,8 +149,7 @@
   {
     "ListingID": 8,
     "VIN": "KM8J3CA46KU789012",
-    "Make": "Hyundai",
-    "Model": "Tucson",
+    "MakeModel": "Hyundai Tucson",
     "Year": 2019,
     "Mileage": 67900,
     "FuelType": "Petrol",

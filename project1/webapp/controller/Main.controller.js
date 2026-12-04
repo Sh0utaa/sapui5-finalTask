@@ -3,10 +3,8 @@ sap.ui.define([
     "project1/utils/Helper",
     "sap/ui/model/json/JSONModel",
     "sap/ui/model/Filter",
-    "sap/ui/model/FilterOperator",
-    "sap/m/MessageBox",
-    "sap/m/MessageToast"
-], (BaseController, Helper, JSONModel, Filter, FilterOperator, MessageBox, MessageToast) => {
+    "sap/ui/model/FilterOperator"
+], (BaseController, Helper, JSONModel, Filter, FilterOperator) => {
     "use strict";
 
     return BaseController.extend("project1.controller.Main", {
@@ -30,17 +28,9 @@ sap.ui.define([
             const sQuery = oEvent.getSource().getValue().trim();
             const oBinding = this.byId("odata-list").getBinding("items");
 
-            const aSearchFields = [new Filter({
-                filters: [
-                    new Filter("Make", FilterOperator.Contains, sQuery),
-                    new Filter("Model", FilterOperator.Contains, sQuery)
-                ],
-                end: false
-            })];
+            const oSearchField = sQuery ? new Filter("MakeModel", FilterOperator.Contains, sQuery) : [];
 
-            const aFilters = sQuery ? aSearchFields : []; 
-            
-            oBinding.filter(aFilters);
+            oBinding.filter(oSearchField);
         },
 
         onPress(oEvent) {

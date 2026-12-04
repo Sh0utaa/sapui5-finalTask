@@ -18,8 +18,7 @@
 
                 <Property Name="ListingID" Type="Edm.Int32" Nullable="false"/>
                 <Property Name="VIN" Type="Edm.String" MaxLength="17"/>
-                <Property Name="Make" Type="Edm.String" Nullable="false" MaxLength="40"/>
-                <Property Name="Model" Type="Edm.String" Nullable="false" MaxLength="60"/>
+                <Property Name="MakeModel" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="Year" Type="Edm.Int32"/>
                 <Property Name="Mileage" Type="Edm.Int32"/>
                 <Property Name="FuelType" Type="Edm.String" MaxLength="30"/>

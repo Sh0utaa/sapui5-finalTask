@@ -22,7 +22,7 @@
                             press=".onNavBack"
                             tooltip="Back"
                             class="sapUiTinyMarginEnd" />
-                        <Title text="{odata>Year} {odata>Make} {odata>Model}" />
+                        <Title text="{odata>Year} {odata>MakeModel}" />
                     </HBox>
                 </uxap:heading>
                 <uxap:snappedContent>

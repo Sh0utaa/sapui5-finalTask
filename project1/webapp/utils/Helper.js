@@ -24,8 +24,7 @@ sap.ui.define([
             const iMaxYear = new Date().getFullYear();
 
             const oInputIDs = {
-                Make: "inputMake",
-                Model: "inputModel",
+                MakeModel: "inputMakeModel",
                 Year: "inputYear",
                 Mileage: "inputMileage",
                 Color: "inputColor",

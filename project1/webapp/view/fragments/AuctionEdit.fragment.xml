@@ -19,11 +19,8 @@
         <Label text="{i18n>vin}" />
         <Text id="textVin--edit" text="{odata>VIN}" />
 
-        <Label text="{i18n>make}" />
-        <Input id="inputMake--edit" required="true" value="{odata>Make}" />
-
-        <Label text="{i18n>model}" />
-        <Input id="inputModel--edit" required="true" value="{odata>Model}" />
+        <Label text="{i18n>makeModel}" />
+        <Input id="inputMakeModel--edit" required="true" value="{odata>MakeModel}" />
 
         <Label text="{i18n>year}" labelFor="inputYear--edit" />
         <Input
