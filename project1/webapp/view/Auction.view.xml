@@ -9,7 +9,8 @@
     <uxap:ObjectPageLayout
         upperCaseAnchorBar="false"
         showTitleInHeaderContent="true"
-        useIconTabBar="true" >
+        useIconTabBar="true"
+        showFooter="{view>/editable}">
 
         <uxap:headerTitle>
             <uxap:ObjectPageDynamicHeaderTitle>
@@ -30,7 +31,7 @@
                         state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
                 </uxap:snappedContent>
                 <uxap:actions>
-                    <Button icon="sap-icon://edit" />
+                    <Button icon="sap-icon://edit" press=".onEdit" enabled="{= !${view>/editable}}" />
                     <Button icon="sap-icon://delete" press="onConfirmationMessageBoxPress" />
                 </uxap:actions>
             </uxap:ObjectPageDynamicHeaderTitle>
@@ -57,12 +58,12 @@
                         state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
                 </VBox>
                 <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <Label text="{i18n>auctionStart}" />
+                    <Text text="{path: 'odata>AuctionStart', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
+                </VBox>
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
                     <Label text="{i18n>auctionEnd}" />
-                    <Text text="{
-                        path: 'odata>AuctionEnd',
-                        type: 'sap.ui.model.type.DateTime',
-                        formatOptions: { style: 'medium' }
-                    }" />
+                    <Text text="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
                 </VBox>
                 <VBox class="sapUiSmallMarginBottom">
                     <Label text="{i18n>location}" />
@@ -76,55 +77,12 @@
             <uxap:ObjectPageSection title="Vehicle" titleUppercase="false">
                 <uxap:subSections>
                     <uxap:ObjectPageSubSection>
-                        <f:SimpleForm
-                            editable="false"
-                            layout="ColumnLayout"
-                            columnsM="2"
-                            columnsL="2"
-                            columnsXL="3">
-
-                            <core:Title text="{i18n>titleVehicleInfo}" />
-
-                            <Label text="{i18n>vehicleId}" />
-                            <Text text="{odata>ListingID}" />
-
-                            <Label text="{i18n>vin}" />
-                            <Text text="{odata>VIN}" />
-
-                            <Label text="{i18n>year}" />
-                            <Text text="{odata>Year}" />
-
-                            <Label text="{i18n>mileage}" />
-                            <Text text="{odata>Mileage} km" />
-
-                            <Label text="{i18n>color}" />
-                            <Text text="{odata>Color}" />
-
-                            <core:Title text="{i18n>titleEngine}" />
-
-                            <Label text="{i18n>fuelType}" />
-                            <Text text="{odata>FuelType}" />
-
-                            <Label text="{i18n>transmission}" />
-                            <Text text="{odata>Transmission}" />
-
-                            <Label text="{i18n>engineCapacity}" />
-                            <Text text="{odata>EngineCapacity} L" />
-
-                            <core:Title text="{i18n>titleCondition}" />
-
-                            <Label text="{i18n>primaryDamage}" />
-                            <Text text="{odata>PrimaryDamage}" />
-
-                            <Label text="{i18n>secondaryDamage}" />
-                            <Text text="{odata>SecondaryDamage}" />
-
-                            <Label text="{i18n>runsAndDrives}" />
-                            <ObjectStatus
-                                text="{= ${odata>RunsAndDrives} ? 'Yes' : 'No'}"
-                                state="{= ${odata>RunsAndDrives} ? 'Success' : 'Error'}" />
-
-                        </f:SimpleForm>
+                        <VBox visible="{= !${view>/editable}}" >
+                            <core:Fragment fragmentName="project1.view.fragments.VehicleDisplay" type="XML"/> 
+                        </VBox>
+                        <VBox visible="{= ${view>/editable}}">
+                            <core:Fragment fragmentName="project1.view.fragments.VehicleEdit" type="XML"/> 
+                        </VBox>
                     </uxap:ObjectPageSubSection>
                 </uxap:subSections>
             </uxap:ObjectPageSection>
@@ -164,5 +122,14 @@
             </uxap:ObjectPageSection>
 
         </uxap:sections>
+
+        <uxap:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button text="{i18n>save}" type="Emphasized" press=".onSave"/>
+                <Button text="{i18n>cancel}" press=".onCancel"/>
+            </OverflowToolbar>
+        </uxap:footer>
+
     </uxap:ObjectPageLayout>
 </mvc:View>
