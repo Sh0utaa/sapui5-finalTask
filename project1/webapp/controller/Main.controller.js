@@ -65,30 +65,7 @@ sap.ui.define([
         onSelectionChange() {
             const bHasSelected = this.byId("odata-list").getSelectedItems().length > 0;
             this.getModel("view").setProperty("/hasSelected", bHasSelected);
-        },
-
-        onDelete() {
-            const oModel = this.getModel("odata");
-            const oList = this.byId("odata-list");
-            const aContexts = oList.getSelectedContexts();
-
-            if(aContexts.length === 0) {
-                MessageBox.error(this.getText("auctionDeletionNoSelection"));
-                return;
-            }
-
-            aContexts.forEach((oContext) => oContext.delete());
-
-            oModel.submitChanges({ 
-                success: () => {
-                    MessageToast.show(this.getText("auctionDeletionSuccess"));
-                    oList.removeSelections(true);
-                },
-                error: (oError) => {
-                    MessageBox.error(this.getText("auctionDeletetionError"));
-                    console.error(oError);
-                }
-            });
         }
+
     });
 });

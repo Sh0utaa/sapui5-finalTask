@@ -42,6 +42,8 @@ sap.ui.define([
 
         onNavBack() {
             this.navBack();
+
+            this.getModel("view").setProperty("/editable", false);
         },
 
         onEdit() {

@@ -5,7 +5,6 @@
     <Page id="page" title="{i18n>title}">
         <List
             id="odata-list"
-            mode="MultiSelect"
             growing="true"
             selectionChange=".onSelectionChange"
             items="{odata>/VehicleListings}">
@@ -18,12 +17,6 @@
                         icon="sap-icon://add"
                         tooltip="{i18n>createButtonText}"
                         press=".onCreate" />
-                    <Button 
-                        id="deleteUserButton" 
-                        icon="sap-icon://delete" 
-                        press=".onConfirmationMessageBoxPress" 
-                        tooltip="{i18n>deleteButtonText}"
-                        enabled="{view>/hasSelected}" />
                 </Toolbar>
             </headerToolbar>
             <items>
