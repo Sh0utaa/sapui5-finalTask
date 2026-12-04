@@ -25,6 +25,7 @@ sap.ui.define([
         },
 
         onRouteMatched(oEvent) {
+            this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
             const sVehicleID = oEvent.getParameter("arguments").vehicleID;
             const sPath = `/VehicleListings(${sVehicleID})`;
 
@@ -41,6 +42,8 @@ sap.ui.define([
 
         onNavBack() {
             this.navBack();
+
+            this.getModel("view").setProperty("/editable", false);
         },
 
         onEdit() {

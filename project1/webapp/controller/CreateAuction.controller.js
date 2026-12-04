@@ -12,6 +12,7 @@ sap.ui.define([
         },
 
         onRouteMatched() {
+            this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
             const oModel = this.getModel("odata");
             const oContext = oModel.createEntry("/VehicleListings", {
                 success: (oCreated) => {
