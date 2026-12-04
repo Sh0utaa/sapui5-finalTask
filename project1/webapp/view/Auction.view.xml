@@ -59,11 +59,7 @@
                 </VBox>
                 <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
                     <Label text="{i18n>auctionEnd}" />
-                    <Text text="{
-                        path: 'odata>AuctionEnd',
-                        type: 'sap.ui.model.type.DateTime',
-                        formatOptions: { style: 'medium' }
-                    }" />
+                    <Text text="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
                 </VBox>
                 <VBox class="sapUiSmallMarginBottom">
                     <Label text="{i18n>location}" />

@@ -81,16 +81,15 @@
         <Label text="{i18n>startingPrice}" labelFor="inputStartingPrice" />
         <Input
             id="inputStartingPrice"
-            type="Number"
             required="true"
             description="{odata>Currency}"
             value="{path: 'odata>StartingPrice', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 12, scale: 2, nullable: false}}" />
 
-        <Label text="{i18n>auctionEnds}" labelFor="pickerAuctionEnd" />
+        <Label text="{i18n>auctionEnd}" labelFor="pickerAuctionEnd" />
         <DatePicker
             id="pickerAuctionEnd"
             required="true"
-            value="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.DateTime'}" />
+            value="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
 
         <Label text="{i18n>location}" labelFor="inputLocation" />
         <Input
