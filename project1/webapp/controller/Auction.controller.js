@@ -56,11 +56,21 @@ sap.ui.define([
             this._setEditable(true);
         },
 
-        onSave() {
-            console.log("Saving Data...");
+        async onSave() {
+            const oModel = this.getModel("odata");
             const oContext = this.getView().getBindingContext("odata");
 
             if(!Helper.validateVehicleData(oContext.getObject(), this)) return;
+
+            oModel.submitChanges({
+                success: () => {
+                    MessageToast.show(this.getText("auctionConfirmation", [this.getText("edited")]));
+                },
+                error: (oError) => {
+                    MessageBox.error(this.getText("auctionEditError"));
+                    console.error(oError);
+                }
+            });
 
             this._setEditable(false);
         },
