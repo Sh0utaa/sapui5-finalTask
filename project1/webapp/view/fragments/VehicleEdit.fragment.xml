@@ -23,48 +23,51 @@
         <Input
             id="inputYear"
             type="Number"
+            required="true"
             value="{path: 'odata>Year', type: 'sap.ui.model.type.Integer', formatOptions: {groupingEnabled: false}}" />
 
         <Label text="{i18n>mileage}" labelFor="inputMileage" />
         <Input
             id="inputMileage"
             type="Number"
+            required="true"
             description="km"
             value="{path: 'odata>Mileage', type: 'sap.ui.model.type.Integer', formatOptions: {groupingEnabled: false}}" />
 
         <Label text="{i18n>color}" labelFor="inputColor" />
-        <Input id="inputColor" value="{odata>Color}" />
+        <Input id="inputColor" required="true" value="{odata>Color}" />
 
         <core:Title text="{i18n>titleEngine}" />
 
         <Label text="{i18n>fuelType}" labelFor="selectFuelType" />
-        <Select id="selectFuelType" selectedKey="{odata>FuelType}">
-            <core:Item key="Petrol" text="Petrol" />
-            <core:Item key="Diesel" text="Diesel" />
-            <core:Item key="Hybrid" text="Hybrid" />
+        <Select id="selectFuelType" required="true" selectedKey="{odata>FuelType}">
+            <core:Item key="Petrol" text="{i18n>petrol}" />
+            <core:Item key="Diesel" text="{i18n>diesel}" />
+            <core:Item key="Hybrid" text="{i18n>hybrid}" />
             <core:Item key="Electric" text="Electric" />
         </Select>
 
         <Label text="{i18n>transmission}" labelFor="selectTransmission" />
-        <Select id="selectTransmission" selectedKey="{odata>Transmission}">
-            <core:Item key="Automatic" text="Automatic" />
-            <core:Item key="Manual" text="Manual" />
+        <Select id="selectTransmission" required="true" selectedKey="{odata>Transmission}">
+            <core:Item key="Automatic" text="{i18n>automatic}" />
+            <core:Item key="Manual" text="{i18n>manual}" />
         </Select>
 
         <Label text="{i18n>engineCapacity}" labelFor="inputEngineCapacity" />
         <Input
             id="inputEngineCapacity"
             type="Number"
+            required="true"
             description="L"
             value="{path: 'odata>EngineCapacity', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 5, scale: 2}}" />
 
         <core:Title text="{i18n>titleCondition}" />
 
         <Label text="{i18n>primaryDamage}" labelFor="inputPrimaryDamage" />
-        <Input id="inputPrimaryDamage" value="{odata>PrimaryDamage}" />
+        <Input id="inputPrimaryDamage" required="true" value="{odata>PrimaryDamage}" />
 
         <Label text="{i18n>secondaryDamage}" labelFor="inputSecondaryDamage" />
-        <Input id="inputSecondaryDamage" value="{odata>SecondaryDamage}" />
+        <Input id="inputSecondaryDamage" required="true" value="{odata>SecondaryDamage}" />
 
         <Label text="{i18n>runsAndDrives}" labelFor="switchRunsAndDrives" />
         <Switch
@@ -73,6 +76,35 @@
             customTextOn="{i18n>yes}"
             customTextOff="{i18n>no}" />
 
-    </f:SimpleForm>
+        <core:Title text="{i18n>titleAuction}" />
 
+        <Label text="{i18n>startingPrice}" labelFor="inputStartingPrice" />
+        <Input
+            id="inputStartingPrice"
+            type="Number"
+            required="true"
+            description="{odata>Currency}"
+            value="{path: 'odata>StartingPrice', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 12, scale: 2, nullable: false}}" />
+
+        <Label text="{i18n>auctionEnds}" labelFor="pickerAuctionEnd" />
+        <DatePicker
+            id="pickerAuctionEnd"
+            required="true"
+            value="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.DateTime'}" />
+
+        <Label text="{i18n>location}" labelFor="inputLocation" />
+        <Input
+            id="inputLocation"
+            required="true"
+            maxLength="100"
+            value="{odata>Location}" />
+
+        <Label text="{i18n>status}" labelFor="selectStatus" />
+        <Select id="selectStatus" required="true" selectedKey="{odata>Status}">
+            <core:Item key="Active" text="{i18n>active}" />
+            <core:Item key="Closed" text="{i18n>closed}" />
+            <core:Item key="Cancelled" text="{i18n>cancelled}" />
+        </Select>
+
+    </f:SimpleForm>
 </core:FragmentDefinition>
