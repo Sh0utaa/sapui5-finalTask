@@ -11,6 +11,7 @@
             items="{odata>/VehicleListings}">
             <headerToolbar>
                 <Toolbar>
+                    <SearchField width="14rem" placeholder="{i18n>search}" search=".onSearch" />
                     <ToolbarSpacer/>
                     <Button
                         id="addUserButton"
