@@ -31,7 +31,7 @@
             </uxap:ObjectPageDynamicHeaderTitle>
         </uxap:headerTitle>
 
-        <uxap:ObjectPageSection title="Vehicle" titleUppercase="false">
+        <uxap:ObjectPageSection title="{i18n>titleInfo}" titleUppercase="false">
             <uxap:subSections>
                 <uxap:ObjectPageSubSection>
                     <core:Fragment fragmentName="project1.view.fragments.AuctionCreate" type="XML"/> 

@@ -9,7 +9,7 @@
             columnsL="2"
             columnsXL="3">
 
-            <core:Title text="{i18n>titleVehicleInfo}" />
+            <core:Title text="{i18n>vehicle}" />
 
             <Label text="{i18n>vehicleId}" />
             <Text text="{odata>ListingID}" />

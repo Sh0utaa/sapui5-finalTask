@@ -74,7 +74,7 @@
 
         <uxap:sections>
 
-            <uxap:ObjectPageSection title="Vehicle" titleUppercase="false">
+            <uxap:ObjectPageSection title="{i18n>titleInfo}" titleUppercase="false">
                 <uxap:subSections>
                     <uxap:ObjectPageSubSection>
                         <VBox visible="{= !${view>/editable}}" >

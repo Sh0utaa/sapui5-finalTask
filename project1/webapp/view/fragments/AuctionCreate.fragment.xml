@@ -4,14 +4,14 @@
     xmlns:f="sap.ui.layout.form">
 
     <f:SimpleForm
-        id="vehicleCreationForm"
+        id="auctionCreationForm"
         editable="true"
         layout="ColumnLayout"
         columnsM="2"
         columnsL="2"
         columnsXL="3">
 
-        <core:Title text="{i18n>titleVehicleInfo}" />
+        <core:Title text="{i18n>vehicle}" />
 
         <Label text="{i18n>vin}" labelFor="inputVin--create" />
         <Input id="inputVin--create" required="true" value="{odata>VIN}" />
