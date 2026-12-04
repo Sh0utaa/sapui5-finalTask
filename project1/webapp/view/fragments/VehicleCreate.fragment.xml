@@ -1,0 +1,118 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <f:SimpleForm
+        id="vehicleCreationForm"
+        editable="true"
+        layout="ColumnLayout"
+        columnsM="2"
+        columnsL="2"
+        columnsXL="3">
+
+        <core:Title text="{i18n>titleVehicleInfo}" />
+
+        <Label text="{i18n>vin}" labelFor="inputVin--create" />
+        <Input id="inputVin--create" required="true" value="{odata>VIN}" />
+
+        <Label text="{i18n>make}" labelFor="inputMake--create" />
+        <Input id="inputMake--create" required="true" value="{odata>Make}" />
+
+        <Label text="{i18n>model}" labelFor="inputModel--create" />
+        <Input id="inputModel--create" required="true" value="{odata>Model}" />
+
+        <Label text="{i18n>year}" labelFor="inputYear--create" />
+        <Input
+            id="inputYear--create"
+            type="Number"
+            required="true"
+            value="{path: 'odata>Year', type: 'sap.ui.model.type.Integer', formatOptions: {groupingEnabled: false}}" />
+
+        <Label text="{i18n>mileage}" labelFor="inputMileage--create" />
+        <Input
+            id="inputMileage--create"
+            type="Number"
+            required="true"
+            description="km"
+            value="{path: 'odata>Mileage', type: 'sap.ui.model.type.Integer', formatOptions: {groupingEnabled: false}}" />
+
+        <Label text="{i18n>color}" labelFor="inputColor--create" />
+        <Input id="inputColor--create" required="true" value="{odata>Color}" />
+
+        <core:Title text="{i18n>titleEngine}" />
+
+        <Label text="{i18n>fuelType}" labelFor="selectFuelType--create" />
+        <Select id="selectFuelType--create" required="true" selectedKey="{odata>FuelType}">
+            <core:Item key="Petrol" text="{i18n>petrol}" />
+            <core:Item key="Diesel" text="{i18n>diesel}" />
+            <core:Item key="Hybrid" text="{i18n>hybrid}" />
+            <core:Item key="Electric" text="{i18n>electric}" />
+        </Select>
+
+        <Label text="{i18n>transmission}" labelFor="selectTransmission--create" />
+        <Select id="selectTransmission--create" required="true" selectedKey="{odata>Transmission}">
+            <core:Item key="Automatic" text="{i18n>automatic}" />
+            <core:Item key="Manual" text="{i18n>manual}" />
+        </Select>
+
+        <Label text="{i18n>engineCapacity}" labelFor="inputEngineCapacity--create" />
+        <Input
+            id="inputEngineCapacity--create"
+            type="Number"
+            required="true"
+            description="L"
+            value="{path: 'odata>EngineCapacity', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 5, scale: 2}}" />
+
+        <core:Title text="{i18n>titleCondition}" />
+
+        <Label text="{i18n>primaryDamage}" labelFor="inputPrimaryDamage--create" />
+        <Input id="inputPrimaryDamage--create" required="true" value="{odata>PrimaryDamage}" />
+
+        <Label text="{i18n>secondaryDamage}" labelFor="inputSecondaryDamage--create" />
+        <Input id="inputSecondaryDamage--create" value="{odata>SecondaryDamage}" />
+
+        <Label text="{i18n>runsAndDrives}" labelFor="switchRunsAndDrives--create" />
+        <Switch
+            id="switchRunsAndDrives--create"
+            state="{odata>RunsAndDrives}"
+            customTextOn="{i18n>yes}"
+            customTextOff="{i18n>no}" />
+
+        <core:Title text="{i18n>titleAuction}" />
+
+        <Label text="{i18n>startingPrice}" labelFor="inputStartingPrice--create" />
+        <Input
+            id="inputStartingPrice--create"
+            required="true"
+            description="{odata>Currency}"
+            value="{path: 'odata>StartingPrice', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 12, scale: 2, nullable: false}}" />
+
+        <Label text="{i18n>auctionStart}" labelFor="pickerAuctionStart--create" />
+        <DatePicker
+            id="pickerAuctionStart--create"
+            required="true"
+            value="{path: 'odata>AuctionStart', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
+
+        <Label text="{i18n>auctionEnd}" labelFor="pickerAuctionEnd--create" />
+        <DatePicker
+            id="pickerAuctionEnd--create"
+            required="true"
+            value="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
+
+        <Label text="{i18n>location}" labelFor="inputLocation--create" />
+        <Input
+            id="inputLocation--create"
+            required="true"
+            maxLength="100"
+            value="{odata>Location}" />
+
+        <Label text="{i18n>status}" labelFor="selectStatus--create" />
+        <Select id="selectStatus--create" required="true" selectedKey="{odata>Status}">
+            <core:Item key="Active" text="{i18n>active}" />
+            <core:Item key="Ended" text="{i18n>ended}" />
+            <core:Item key="Cancelled" text="{i18n>cancelled}" />
+        </Select>
+
+    </f:SimpleForm>
+</core:FragmentDefinition>

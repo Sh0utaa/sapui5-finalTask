@@ -9,7 +9,8 @@
     <uxap:ObjectPageLayout
         upperCaseAnchorBar="false"
         showTitleInHeaderContent="true"
-        useIconTabBar="true">
+        useIconTabBar="true"
+        showFooter="true">
 
         <uxap:headerTitle>
             <uxap:ObjectPageDynamicHeaderTitle>
@@ -21,7 +22,7 @@
                             press=".onNavBack"
                             tooltip="Back"
                             class="sapUiTinyMarginEnd" />
-                        <Title text="{odata>createAuction}" />
+                        <Title text="{i18n>createAuction}" />
                     </HBox>
                 </uxap:heading>
                 <uxap:actions>
@@ -30,12 +31,21 @@
             </uxap:ObjectPageDynamicHeaderTitle>
         </uxap:headerTitle>
 
-            <uxap:ObjectPageSection title="Vehicle" titleUppercase="false">
-                <uxap:subSections>
-                    <uxap:ObjectPageSubSection>
-                    </uxap:ObjectPageSubSection>
-                </uxap:subSections>
-            </uxap:ObjectPageSection>
+        <uxap:ObjectPageSection title="Vehicle" titleUppercase="false">
+            <uxap:subSections>
+                <uxap:ObjectPageSubSection>
+                    <core:Fragment fragmentName="project1.view.fragments.VehicleCreate" type="XML"/> 
+                </uxap:ObjectPageSubSection>
+            </uxap:subSections>
+        </uxap:ObjectPageSection>
 
-        </uxap:ObjectPageLayout>
+        <uxap:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button text="{i18n>save}" type="Emphasized" press=".onSave"/>
+                <Button text="{i18n>cancel}" press=".onCancel"/>
+            </OverflowToolbar>
+        </uxap:footer>
+
+    </uxap:ObjectPageLayout>
 </mvc:View>
