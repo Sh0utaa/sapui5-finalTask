@@ -92,17 +92,24 @@
       },
       "routes": [
         {
-          "name": "RouteMain",
-          "pattern": ":?query:",
-          "target": [
-            "TargetMain"
-          ]
+          "name": "home",
+          "pattern": "",
+          "target": "TargetMain" 
+        },
+        {
+          "name": "auction",
+          "pattern": "auction/{vehicleID}",
+          "target": "TargetAuction"
         }
       ],
       "targets": {
         "TargetMain": {
           "id": "Main",
           "name": "Main"
+        },
+        "TargetAuction": {
+          "id": "Auction",
+          "name": "Auction"
         }
       }
     },

@@ -33,5 +33,6 @@ server:
         services:
           - urlPath: /odata
             metadataPath: ./webapp/localService/metadata.xml
+            mockdataPath: ./webapp/localService/data
             generateMockData: true
         annotations: []

@@ -5,25 +5,34 @@
     <Page id="page" title="{i18n>title}">
         <List
             id="odata-list"
-            headerText="{i18n>listTitle}"
             mode="MultiSelect"
             growing="true"
+            selectionChange=".onSelectionChange"
             items="{odata>/VehicleListings}">
+            <headerToolbar>
+                <Toolbar>
+                    <ToolbarSpacer/>
+                    <Button
+                        id="addUserButton"
+                        icon="sap-icon://add"
+                        tooltip="{i18n>createButtonText}"
+                        press=".onCreate" />
+                    <Button 
+                        id="deleteUserButton" 
+                        icon="sap-icon://delete" 
+                        press=".onConfirmationMessageBoxPress" 
+                        tooltip="{i18n>deleteButtonText}"
+                        enabled="{view>/hasSelected}" />
+                </Toolbar>
+            </headerToolbar>
             <items>
                 <ObjectListItem
                     type="Navigation"
                     press=".onPress"
                     title="{odata>Make} {odata>Model}"
                     intro="{odata>Year}"
-                    number="{
-                        parts: [
-                            { path: 'odata>CurrentBid' },
-                            { value: 'EUR' }
-                        ],
-                        type: 'sap.ui.model.type.Currency',
-                        formatOptions: { showMeasure: false }
-                    }"
-                    numberUnit="EUR">
+                    number="{odata>CurrentBid}"
+                    numberUnit="{odata>Currency}">
                     <attributes>
                         <ObjectAttribute
                             title="{i18n>location}"

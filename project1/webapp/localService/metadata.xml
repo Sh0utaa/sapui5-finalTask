@@ -26,7 +26,8 @@
                 <Property Name="Transmission" Type="Edm.String" MaxLength="30"/>
                 <Property Name="EngineCapacity" Type="Edm.Decimal" Precision="5" Scale="2"/>
                 <Property Name="Color" Type="Edm.String" MaxLength="30"/>
-                <Property Name="StartingPrice" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="2"/>
+                <Property Name="StartingPrice" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="2" />
+                <Property Name="Currency" Type="Edm.String" MaxLength="3" />
                 <Property Name="CurrentBid" Type="Edm.Decimal" Precision="12" Scale="2"/>
                 <Property Name="AuctionStart" Type="Edm.DateTime"/>
                 <Property Name="AuctionEnd" Type="Edm.DateTime"/>
@@ -89,9 +90,6 @@
 
                 <EntitySet Name="Bids"
                            EntityType="VehicleAuction.Bid"/>
-
-                <EntitySet Name="VehicleImages"
-                           EntityType="VehicleAuction.VehicleImage"/>
 
                 <AssociationSet
                     Name="Listing_BidsSet"
