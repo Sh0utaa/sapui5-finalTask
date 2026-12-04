@@ -16,7 +16,7 @@ sap.ui.define([
             });
         },
 
-        validateVehicleData(oData, oController, sSuffix) {
+        validateAuctionData(oData, oController, sSuffix) {
             const iMin = 2;
             const iMax = 50;
 

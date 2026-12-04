@@ -34,7 +34,7 @@
         <uxap:ObjectPageSection title="Vehicle" titleUppercase="false">
             <uxap:subSections>
                 <uxap:ObjectPageSubSection>
-                    <core:Fragment fragmentName="project1.view.fragments.VehicleCreate" type="XML"/> 
+                    <core:Fragment fragmentName="project1.view.fragments.AuctionCreate" type="XML"/> 
                 </uxap:ObjectPageSubSection>
             </uxap:subSections>
         </uxap:ObjectPageSection>

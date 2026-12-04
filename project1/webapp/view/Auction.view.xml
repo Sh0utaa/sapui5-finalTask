@@ -78,10 +78,10 @@
                 <uxap:subSections>
                     <uxap:ObjectPageSubSection>
                         <VBox visible="{= !${view>/editable}}" >
-                            <core:Fragment fragmentName="project1.view.fragments.VehicleDisplay" type="XML"/> 
+                            <core:Fragment fragmentName="project1.view.fragments.AuctionDisplay" type="XML"/> 
                         </VBox>
                         <VBox visible="{= ${view>/editable}}">
-                            <core:Fragment fragmentName="project1.view.fragments.VehicleEdit" type="XML"/> 
+                            <core:Fragment fragmentName="project1.view.fragments.AuctionEdit" type="XML"/> 
                         </VBox>
                     </uxap:ObjectPageSubSection>
                 </uxap:subSections>
