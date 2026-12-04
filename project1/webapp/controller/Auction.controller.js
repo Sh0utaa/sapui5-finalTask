@@ -51,7 +51,7 @@ sap.ui.define([
             const oModel = this.getModel("odata");
             const oContext = this.getView().getBindingContext("odata");
 
-            if(!Helper.validateAuctionData(oContext.getObject(), this)) return;
+            if(!Helper.validateAuctionData(oContext.getObject(), this, "--edit")) return;
 
             oModel.submitChanges({
                 success: () => {

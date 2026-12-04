@@ -38,7 +38,7 @@ sap.ui.define([
                 Location: "inputLocation"
             };
 
-            if (sSuffix) {
+            if (sSuffix === "--create") {
                 oInputIDs.VIN = "inputVin";
             }
 
@@ -71,7 +71,7 @@ sap.ui.define([
                 return false;
             }
 
-            if (sSuffix) {
+            if (sSuffix === "--create") {
                 const sVin = (oData.VIN || "").trim();
 
                 if (sVin.length !== 17) {

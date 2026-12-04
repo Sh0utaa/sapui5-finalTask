@@ -13,7 +13,6 @@ sap.ui.define([
 
         onRouteMatched() {
             const oModel = this.getModel("odata");
-            // const oContext = oModel.createEntry("/VehicleListings");
             const oContext = oModel.createEntry("/VehicleListings", {
                 success: (oCreated) => {
                     MessageToast.show(this.getText("auctionConfirmation", [this.getText("created")]));
