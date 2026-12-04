@@ -16,7 +16,7 @@ sap.ui.define([
             });
         },
 
-        validateVehicleData(oData, oController) {
+        validateVehicleData(oData, oController, sSuffix) {
             const iMin = 2;
             const iMax = 50;
 
@@ -45,7 +45,7 @@ sap.ui.define([
             let bIsValid = true;
             for(let i = 0; i < aKeys.length; i++) {
                 const sProductKey = aKeys[i];
-                const oInput = oController.byId(oInputIDs[sProductKey]);
+                const oInput = oController.byId(oInputIDs[sProductKey] + sSuffix);
 
                 if(aOptionalKeys.includes(sProductKey)) {
                     oInput.setValueState("None");
@@ -136,14 +136,14 @@ sap.ui.define([
                 return false;
             }
 
-            const oAuctionStartDP = oController.byId("pickerAuctionStart");
+            const oAuctionStartDP = oController.byId("pickerAuctionStart" + sSuffix);
             const dAuctionStart = new Date(oData.AuctionStart);
             if(!oAuctionStartDP.isValidValue() || isNaN(dAuctionStart.getTime())) {
                 MessageBox.error(oController.getText("validateDate", [oController.getText("auctionStart")]));
                 return false;
             }
 
-            const oAuctionEndDP = oController.byId("pickerAuctionEnd");
+            const oAuctionEndDP = oController.byId("pickerAuctionEnd" + sSuffix);
             const dAuctionEnd = new Date(oData.AuctionEnd);
             if(!oAuctionEndDP.isValidValue() || isNaN(dAuctionEnd.getTime())) {
                 MessageBox.error(oController.getText("validateDate", [oController.getText("auctionEnd")]));
