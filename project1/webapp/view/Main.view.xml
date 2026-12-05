@@ -1,12 +1,30 @@
 <mvc:View
     controllerName="project1.controller.Main"
     xmlns="sap.m"
-    xmlns:mvc="sap.ui.core.mvc">
-    <Page id="page" title="{i18n>title}">
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns:core="sap.ui.core"
+    xmlns:semantic="sap.f.semantic"> 
+    <semantic:SemanticPage id="page"
+        core:require="{
+			formatMessage: 'sap/base/strings/formatMessage'
+		}">
+
+        <semantic:titleHeading>
+            <Title
+				text="{
+					parts: [
+						'i18n>titleCount',
+						'view>/titleCount'
+					],
+					formatter: 'formatMessage'
+			}"/>
+        </semantic:titleHeading>
+
         <List
             id="odata-list"
             growing="true"
             selectionChange=".onSelectionChange"
+            updateFinished=".onUpdateFinished"
             items="{odata>/VehicleListings}">
             <headerToolbar>
                 <Toolbar>
@@ -38,9 +56,6 @@
                                 type: 'sap.ui.model.type.Integer',
                                 formatOptions: { groupingEnabled: true }
                             } km" />
-                        <ObjectAttribute
-                            title="{i18n>transmission}"
-                            text="{odata>Transmission}" />
                     </attributes>
                     <firstStatus>
                         <ObjectStatus
@@ -56,5 +71,5 @@
                 </ObjectListItem>
             </items>
         </List>
-    </Page>
+    </semantic:SemanticPage>
 </mvc:View>

@@ -13,7 +13,8 @@ sap.ui.define([
             const oModel = new JSONModel();
 
             oModel.setData({
-                hasSelected: false
+                hasSelected: false,
+                titleCount: 0
             });
 
             this.getView().setModel(oModel, "view");
@@ -31,6 +32,16 @@ sap.ui.define([
             const oSearchField = sQuery ? new Filter("MakeModel", FilterOperator.Contains, sQuery) : [];
 
             oBinding.filter(oSearchField);
+        },
+
+        onUpdateFinished(oEvent) {
+            this._updateListItemCount(oEvent.getParameter("total"));
+        },
+
+        _updateListItemCount(iTotalItems) {
+            if(this.byId("odata-list").getBinding("items").isLengthFinal()) {
+                this.getModel("view").setProperty("/titleCount", iTotalItems);
+            }
         },
 
         onPress(oEvent) {
