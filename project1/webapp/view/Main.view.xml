@@ -20,56 +20,64 @@
 			}"/>
         </semantic:titleHeading>
 
-        <List
-            id="odata-list"
-            growing="true"
-            selectionChange=".onSelectionChange"
-            updateFinished=".onUpdateFinished"
-            items="{odata>/VehicleListings}">
-            <headerToolbar>
-                <Toolbar>
-                    <SearchField width="14rem" placeholder="{i18n>search}" search=".onSearch" />
-                    <ToolbarSpacer/>
-                    <Button
-                        id="addUserButton"
-                        icon="sap-icon://add"
-                        tooltip="{i18n>createButtonText}"
-                        press=".onCreate" />
-                </Toolbar>
-            </headerToolbar>
-            <items>
-                <ObjectListItem
-                    type="Navigation"
-                    press=".onPress"
-                    title="{odata>MakeModel}"
-                    intro="{odata>Year}"
-                    number="{odata>CurrentBid}"
-                    numberUnit="{odata>Currency}">
-                    <attributes>
-                        <ObjectAttribute
-                            title="{i18n>location}"
-                            text="{odata>Location}" />
-                        <ObjectAttribute
-                            title="{i18n>mileage}"
-                            text="{
-                                path: 'odata>Mileage',
-                                type: 'sap.ui.model.type.Integer',
-                                formatOptions: { groupingEnabled: true }
-                            } km" />
-                    </attributes>
-                    <firstStatus>
-                        <ObjectStatus
-                            text="{odata>PrimaryDamage}"
-                            state="Warning"
-                            icon="sap-icon://alert" />
-                    </firstStatus>
-                    <secondStatus>
-                        <ObjectStatus
-                            text="{odata>FuelType}"
-                            state="None" />
-                    </secondStatus>
-                </ObjectListItem>
-            </items>
-        </List>
+        <semantic:content>
+            <List
+                id="odata-list"
+                growing="true"
+                selectionChange=".onSelectionChange"
+                updateFinished=".onUpdateFinished"
+                items="{odata>/VehicleListings}">
+                <headerToolbar>
+                    <Toolbar>
+                        <SearchField width="14rem" placeholder="{i18n>search}" search=".onSearch" />
+                        <ToolbarSpacer/>
+                        <Button
+                            id="addUserButton"
+                            icon="sap-icon://add"
+                            tooltip="{i18n>createButtonText}"
+                            press=".onCreate" />
+                    </Toolbar>
+                </headerToolbar>
+                <items>
+                    <ObjectListItem
+                        type="Navigation"
+                        press=".onPress"
+                        title="{
+                            parts: [
+                                'i18n>listingText',
+                                'odata>MakeModel',
+                                'odata>Year'
+                            ],
+                            formatter: 'formatMessage'
+                        }"
+                        number="{odata>CurrentBid}"
+                        numberUnit="{odata>Currency}">
+                        <attributes>
+                            <ObjectAttribute
+                                title="{i18n>location}"
+                                text="{odata>Location}" />
+                            <ObjectAttribute
+                                title="{i18n>mileage}"
+                                text="{
+                                    path: 'odata>Mileage',
+                                    type: 'sap.ui.model.type.Integer',
+                                    formatOptions: { groupingEnabled: true }
+                                } km" />
+                        </attributes>
+                        <firstStatus>
+                            <ObjectStatus
+                                text="{odata>PrimaryDamage}"
+                                state="Warning"
+                                icon="sap-icon://alert" />
+                        </firstStatus>
+                        <secondStatus>
+                            <ObjectStatus
+                                text="{odata>FuelType}"
+                                state="None" />
+                        </secondStatus>
+                    </ObjectListItem>
+                </items>
+            </List>
+        </semantic:content>
     </semantic:SemanticPage>
 </mvc:View>
