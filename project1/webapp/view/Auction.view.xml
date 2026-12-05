@@ -38,6 +38,7 @@
                     <Label text="{i18n>startingPrice}" />
                     <ObjectNumber number="{odata>StartingPrice}" />
                 </l:VerticalLayout>
+
             </l:HorizontalLayout>
         </semantic:headerContent>
         

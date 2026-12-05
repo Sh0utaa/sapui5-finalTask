@@ -81,7 +81,17 @@ sap.ui.define([
         },
 
         onConfirmationMessageBoxPress() {
-            Helper.confirm(() => this.onDelete(), this.getText("deletionConfirmationSingle"));
+             MessageBox.show(this.getText("deletionConfirmationSingle"), {
+                icon: MessageBox.Icon.WARNING,
+                title: "Delete",
+                actions: [MessageBox.Action.DELETE, MessageBox.Action.CANCEL],
+                emphasizedAction: MessageBox.Action.DELETE,
+                onClose: (sAction) => {
+                    if (sAction === MessageBox.Action.DELETE) {
+                        this.onDelete();
+                    }
+                }
+            });
         },
 
         onDelete() {

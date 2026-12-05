@@ -6,10 +6,23 @@
        <f:SimpleForm id="SimpleFormShipAddress"
             editable="false"
             layout="ResponsiveGridLayout"
-            title="{i18n>vehicle}"
             columnsM="1"
             columnsL="1"
             columnsXL="1">
+            <f:toolbar>
+                <Toolbar>
+                    <Title text="{i18n>vehicle}" />
+                    <ToolbarSpacer />
+                    <Button
+                        icon="sap-icon://edit"
+                        tooltip="{i18n>edit}"
+                        press=".onEdit" />
+                    <Button
+                        icon="sap-icon://delete"
+                        tooltip="{i18n>delete}"
+                        press=".onConfirmationMessageBoxPress" />
+                </Toolbar>
+            </f:toolbar>
             <f:content>
                 <Label text="{i18n>vehicleId}" />
                 <Text text="{odata>ListingID}" />

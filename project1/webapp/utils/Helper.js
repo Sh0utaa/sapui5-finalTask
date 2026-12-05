@@ -1,21 +1,7 @@
-sap.ui.define([
-    "sap/m/MessageBox"
-], (MessageBox) => {
+sap.ui.define([], () => {
     "use strict";
 
     return {
-        confirm(fnOnConfirm, sMessage) {
-            MessageBox.confirm(sMessage, {
-                emphasizedAction: MessageBox.Action.OK,
-                icon: MessageBox.Icon.WARNING,
-                onClose: (sAction) => {
-                    if (sAction === MessageBox.Action.OK) {
-                        fnOnConfirm();
-                    }
-                }
-            });
-        },
-
         validateAuctionData(oData, oController, sSuffix) {
             const iMin = 2;
             const iMax = 50;

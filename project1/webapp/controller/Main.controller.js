@@ -59,10 +59,6 @@ sap.ui.define([
             this.getRouter().navTo("auctionCreate");
         },
 
-        onConfirmationMessageBoxPress () {
-            Helper.confirm(() => this.onDelete(), this.getText("deletionConfirmationMultiple"));
-        },
-
         onSelectionChange() {
             const bHasSelected = this.byId("odata-list").getSelectedItems().length > 0;
             this.getModel("view").setProperty("/hasSelected", bHasSelected);
