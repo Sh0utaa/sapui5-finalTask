@@ -42,12 +42,23 @@
         </semantic:headerContent>
         
         <semantic:content>
-            <l:HorizontalLayout>
-                <l:VerticalLayout>
-                    <core:Fragment fragmentName="project1.view.fragments.AuctionDisplay" type="XML" />
-                    <!-- <core:Fragment fragmentName="project1.view.fragments.AuctionEdit" type="XML" /> -->
-                </l:VerticalLayout>
-            </l:HorizontalLayout>
+            <IconTabBar
+                id="iconTabBar"
+                headerBackgroundDesign="Transparent" >
+                <items>
+                    <IconTabFilter 
+                        text="{i18n>titleInfo}"
+                        key="information" >
+                        <core:Fragment fragmentName="project1.view.fragments.AuctionDisplay" type="XML" />
+                    </IconTabFilter>
+
+                    <IconTabFilter 
+                        text="{i18n>titleBids}"
+                        key="bids" >
+                        <core:Fragment fragmentName="project1.view.fragments.Bids" type="XML" />
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
         </semantic:content>
 
         <semantic:closeAction>
