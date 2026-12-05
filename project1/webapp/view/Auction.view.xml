@@ -1,135 +1,60 @@
 <mvc:View
-    controllerName="project1.controller.Auction"
-    xmlns="sap.m"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns:uxap="sap.uxap"
-    xmlns:f="sap.ui.layout.form"
-    xmlns:core="sap.ui.core">
+	controllerName="project1.controller.Auction"
+	xmlns="sap.m"
+	xmlns:semantic="sap.f.semantic"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:l="sap.ui.layout">
+    <semantic:SemanticPage 
+        id="auction"
+        core:require="{ formatMessage: 'sap/base/strings/formatMessage', DateType: 'sap/ui/model/type/Date' }" >
 
-    <uxap:ObjectPageLayout
-        upperCaseAnchorBar="false"
-        showTitleInHeaderContent="true"
-        useIconTabBar="true"
-        showFooter="{view>/editable}">
+        <semantic:titleHeading>
+			<Title
+				text="{
+                    parts: [
+                        'i18n>listingText',
+                        'odata>MakeModel',
+                        'odata>Year'
+                    ],
+					formatter: 'formatMessage'
+				}"/>
+		</semantic:titleHeading>
 
-        <uxap:headerTitle>
-            <uxap:ObjectPageDynamicHeaderTitle>
-                <uxap:heading>
-                    <HBox alignItems="Center" >
-                        <Button
-                            icon="sap-icon://decline"
-                            type="Transparent"
-                            press=".onNavBack"
-                            tooltip="Back"
-                            class="sapUiTinyMarginEnd" />
-                        <Title text="{odata>Year} {odata>MakeModel}" />
-                    </HBox>
-                </uxap:heading>
-                <uxap:snappedContent>
-                    <ObjectStatus
-                        text="{odata>Status}"
-                        state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
-                </uxap:snappedContent>
-                <uxap:actions>
-                    <Button icon="sap-icon://edit" press=".onEdit" enabled="{= !${view>/editable}}" />
-                    <Button icon="sap-icon://delete" press="onConfirmationMessageBoxPress" />
-                </uxap:actions>
-            </uxap:ObjectPageDynamicHeaderTitle>
-        </uxap:headerTitle>
-
-        <uxap:headerContent>
-            <FlexBox wrap="Wrap" alignItems="Start">
-                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
-                    <Label text="{i18n>currentBid}" />
-                    <ObjectNumber
-                        number="{odata>CurrentBid}"
-                        unit="{odata>Currency}"
-                        emphasized="true"
-                        state="Success" />
-                </VBox>
-                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+        <semantic:headerContent>
+            <l:HorizontalLayout >
+                <l:VerticalLayout class="sapUiMediumMarginEnd" >
+                    <ObjectAttribute 
+                        title="{i18n>location}"
+                        text="{odata>Location}" />
+                    <ObjectAttribute 
+                        title="{i18n>auctionStart}"
+                        text=" { path: 'odata>AuctionStart', type: 'DateType', formatOptions: { style: 'medium' } }" />
+                    <ObjectAttribute 
+                        title="{i18n>auctionEnd}"
+                        text=" { path: 'odata>AuctionEnd', type: 'DateType', formatOptions: { style: 'medium' } }" />
+                </l:VerticalLayout>
+                <l:VerticalLayout >
                     <Label text="{i18n>startingPrice}" />
-                    <ObjectNumber number="{odata>StartingPrice}" unit="EUR" />
-                </VBox>
-                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
-                    <Label text="{i18n>status}" />
-                    <ObjectStatus
-                        text="{odata>Status}"
-                        state="{= ${odata>Status} === 'Active' ? 'Success' : 'None'}" />
-                </VBox>
-                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
-                    <Label text="{i18n>auctionStart}" />
-                    <Text text="{path: 'odata>AuctionStart', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
-                </VBox>
-                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
-                    <Label text="{i18n>auctionEnd}" />
-                    <Text text="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.DateTime', constraints: {displayFormat: 'Date'}}" />
-                </VBox>
-                <VBox class="sapUiSmallMarginBottom">
-                    <Label text="{i18n>location}" />
-                    <Text text="{odata>Location}" />
-                </VBox>
-            </FlexBox>
-        </uxap:headerContent>
+                    <ObjectNumber number="{odata>StartingPrice}" />
+                </l:VerticalLayout>
+            </l:HorizontalLayout>
+        </semantic:headerContent>
+        
+        <semantic:content>
+            <l:HorizontalLayout>
+                <l:VerticalLayout>
+                    <core:Fragment fragmentName="project1.view.fragments.AuctionDisplay" type="XML" />
+                    <!-- <core:Fragment fragmentName="project1.view.fragments.AuctionEdit" type="XML" /> -->
+                </l:VerticalLayout>
+            </l:HorizontalLayout>
+        </semantic:content>
 
-        <uxap:sections>
-
-            <uxap:ObjectPageSection title="{i18n>titleInfo}" titleUppercase="false">
-                <uxap:subSections>
-                    <uxap:ObjectPageSubSection>
-                        <VBox visible="{= !${view>/editable}}" >
-                            <core:Fragment fragmentName="project1.view.fragments.AuctionDisplay" type="XML"/> 
-                        </VBox>
-                        <VBox visible="{= ${view>/editable}}">
-                            <core:Fragment fragmentName="project1.view.fragments.AuctionEdit" type="XML"/> 
-                        </VBox>
-                    </uxap:ObjectPageSubSection>
-                </uxap:subSections>
-            </uxap:ObjectPageSection>
-
-            <uxap:ObjectPageSection title="{i18n>titleBids}" titleUppercase="false">
-                <uxap:subSections>
-                    <uxap:ObjectPageSubSection>
-                        <Table
-                            items="{
-                                path: 'odata>Bids',
-                                sorter: { path: 'BidDate', descending: true }
-                            }"
-                            noDataText="{i18n>noDataText}">
-                            <columns>
-                                <Column><Text text="{i18n>bidder}" /></Column>
-                                <Column hAlign="End"><Text text="{i18n>amount}" /></Column>
-                                <Column minScreenWidth="Tablet" demandPopin="true">
-                                    <Text text="{i18n>date}" />
-                                </Column>
-                            </columns>
-                            <items>
-                                <ColumnListItem>
-                                    <cells>
-                                        <Text text="{odata>BidderName}" />
-                                        <ObjectNumber number="{odata>BidAmount}" unit="EUR" />
-                                        <Text text="{
-                                            path: 'odata>BidDate',
-                                            type: 'sap.ui.model.type.DateTime',
-                                            formatOptions: { style: 'medium' }
-                                        }" />
-                                    </cells>
-                                </ColumnListItem>
-                            </items>
-                        </Table>
-                    </uxap:ObjectPageSubSection>
-                </uxap:subSections>
-            </uxap:ObjectPageSection>
-
-        </uxap:sections>
-
-        <uxap:footer>
-            <OverflowToolbar>
-                <ToolbarSpacer/>
-                <Button text="{i18n>save}" type="Emphasized" press=".onSave"/>
-                <Button text="{i18n>cancel}" press=".onCancel"/>
-            </OverflowToolbar>
-        </uxap:footer>
-
-    </uxap:ObjectPageLayout>
+        <semantic:closeAction>
+			<semantic:CloseAction
+				id="closeColumn"
+				press=".onNavBack"/>
+		</semantic:closeAction>
+        
+    </semantic:SemanticPage>
 </mvc:View>
