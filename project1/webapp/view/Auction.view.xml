@@ -60,7 +60,7 @@
         </uxap:headerContent>
 
         <uxap:sections>
-            <uxap:ObjectPageSection id="infoSection" title="{i18n>titleInfo}">
+            <uxap:ObjectPageSection id="infoSection" title="{i18n>titleInfo}" titleUppercase="false" >
                 <uxap:subSections>
                     <uxap:ObjectPageSubSection>
                         <uxap:blocks>
