@@ -7,6 +7,12 @@ sap.ui.define([
 ], (BaseController, Helper, JSONModel, MessageBox, MessageToast) => {
     "use strict";
 
+    const MODES = Object.freeze({
+        DISPLAY: "display",
+        EDIT: "edit",
+        CREATE: "create"
+    });
+
     return BaseController.extend("project1.controller.Auction", {
         onInit() {
             this.getRouter().getRoute("auction").attachMatched(this.onRouteMatched, this);
@@ -14,22 +20,23 @@ sap.ui.define([
             const oModel = new JSONModel();
 
             oModel.setData({
-                editable: false
+                mode: "display"
             });
 
             this.getView().setModel(oModel, "view");
         },
 
-        _setEditable(bValue) {
-            this.getModel("view").setProperty("/editable", bValue);
+        _setMode(sMode) {
+            this.getModel("view").setProperty("/mode", sMode);
         },
 
         onRouteMatched(oEvent) {
             this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
+
             const sVehicleID = oEvent.getParameter("arguments").vehicleID;
             const sPath = `/VehicleListings(${sVehicleID})`;
 
-            this._setEditable(false);
+            this._setMode(MODES.DISPLAY);
 
             this.getView().bindElement({
                 path: sPath,
@@ -47,7 +54,7 @@ sap.ui.define([
         },
 
         onEdit() {
-            this._setEditable(true);
+            this._setMode(MODES.EDIT);
         },
 
         async onSave() {
@@ -66,7 +73,7 @@ sap.ui.define([
                 }
             });
 
-            this._setEditable(false);
+            this._setMode(MODES.DISPLAY);
         },
 
         onCancel() {
@@ -77,7 +84,7 @@ sap.ui.define([
                 oModel.resetChanges([oContext.getPath()]);
             }
 
-            this._setEditable(false);
+            this._setMode(MODES.DISPLAY);
         },
 
         onConfirmationMessageBoxPress() {

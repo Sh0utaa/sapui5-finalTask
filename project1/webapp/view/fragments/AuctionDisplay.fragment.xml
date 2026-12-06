@@ -3,25 +3,14 @@
     xmlns:core="sap.ui.core"
     xmlns:f="sap.ui.layout.form">
     <VBox >
-       <f:SimpleForm id="SimpleFormShipAddress"
+       <f:SimpleForm id="SimpleFormDisplay"
             editable="false"
             layout="ResponsiveGridLayout"
             columnsM="1"
             columnsL="1"
             columnsXL="1">
             <f:toolbar>
-                <Toolbar>
-                    <Title text="{i18n>vehicle}" />
-                    <ToolbarSpacer />
-                    <Button
-                        icon="sap-icon://edit"
-                        tooltip="{i18n>edit}"
-                        press=".onEdit" />
-                    <Button
-                        icon="sap-icon://delete"
-                        tooltip="{i18n>delete}"
-                        press=".onConfirmationMessageBoxPress" />
-                </Toolbar>
+                <core:Fragment fragmentName="project1.view.fragments.FormToolbar" type="XML" />
             </f:toolbar>
             <f:content>
                 <Label text="{i18n>vehicleId}" />
