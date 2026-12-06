@@ -21,8 +21,8 @@
 				}"/>
 		</semantic:titleHeading>
 
-        <semantic:headerContent>
-            <l:HorizontalLayout >
+        <semantic:headerContent >
+            <l:HorizontalLayout visible="{= ${view>/mode} === 'display'}" >
                 <l:VerticalLayout class="sapUiMediumMarginEnd" >
                     <ObjectAttribute 
                         title="{i18n>location}"
@@ -64,7 +64,9 @@
                     <IconTabFilter 
                         text="{i18n>titleBids}"
                         key="bids" >
-                        <core:Fragment fragmentName="project1.view.fragments.Bids" type="XML" />
+                        <VBox visible="{= ${view>/mode} !== 'create'}" >
+                            <core:Fragment fragmentName="project1.view.fragments.Bids" type="XML" />
+                        </VBox>
                     </IconTabFilter>
                 </items>
             </IconTabBar>

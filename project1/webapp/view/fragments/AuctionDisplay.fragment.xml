@@ -53,6 +53,9 @@
                         path: 'odata>AuctionEnd',
                         type: 'sap.ui.model.type.Date' }" />
 
+                <Label text="{i18n>status}" />
+                <Text text="{odata>Status}" />
+
                 <Label text="{i18n>primaryDamage}" />
                 <Text text="{odata>PrimaryDamage}" />
 

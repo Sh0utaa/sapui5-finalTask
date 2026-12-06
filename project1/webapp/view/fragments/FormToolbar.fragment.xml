@@ -2,7 +2,7 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
     <Toolbar>
-        <Title text="{i18n>vehicle}" />
+        <Title text="{i18n>auction}" />
         <ToolbarSpacer />
         <Button
             icon="sap-icon://edit"

@@ -2,8 +2,8 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
     xmlns:f="sap.ui.layout.form">
-    <VBox >
-       <f:SimpleForm id="SimpleFormEdit"
+    <VBox>
+        <f:SimpleForm id="SimpleFormEdit"
             editable="false"
             layout="ResponsiveGridLayout"
             columnsM="1"
@@ -13,8 +13,69 @@
                 <core:Fragment fragmentName="project1.view.fragments.FormToolbar" type="XML" />
             </f:toolbar>
             <f:content>
+                <Label text="{i18n>vehicleId}" />
+                <Text text="{odata>ListingID}" />
 
-                <Button text="cancel" press=".onCancel" />
+                <Label text="{i18n>vin}" />
+                <Text text="{odata>VIN}" />
+
+                <Label text="{i18n>makeModel}" />
+                <Input value="{odata>MakeModel}" />
+
+                <Label text="{i18n>year}" />
+                <Input value="{odata>Year}" />
+
+                <!-- TODO FORMAT KM -->
+                <Label text="{i18n>mileage}" />
+                <Input value="{odata>Mileage}" />
+
+                <Label text="{i18n>color}" />
+                <Input value="{odata>Color}" />
+
+                <Label text="{i18n>fuelType}" />
+                <Select selectedKey="{odata>FuelType}">
+                    <core:Item key="Petrol" text="{i18n>petrol}" />
+                    <core:Item key="Diesel" text="{i18n>diesel}" />
+                    <core:Item key="Hybrid" text="{i18n>hybrid}" />
+                    <core:Item key="Electric" text="{i18n>electric}" />
+                </Select>
+
+                <Label text="{i18n>transmission}" />
+                <Select selectedKey="{odata>Transmission}">
+                    <core:Item key="Automatic" text="Automatic" />
+                    <core:Item key="Manual" text="Manual" />
+                </Select>
+
+                <Label text="{i18n>engineCapacity}" />
+                <Input value="{odata>EngineCapacity}" />
+
+                <Label text="{i18n>startingPrice}" />
+                <Input value="{odata>StartingPrice}" type="Number" />
+
+                <Label text="{i18n>currentBid}" />
+                <Input value="{odata>CurrentBid}" type="Number" />
+
+                <Label text="{i18n>primaryDamage}" />
+                <Input value="{odata>PrimaryDamage}" />
+
+                <Label text="{i18n>secondaryDamage}" />
+                <Input value="{odata>SecondaryDamage}" />
+
+                <Label text="{i18n>status}" />
+                <Select selectedKey="{odata>Status}">
+                    <core:Item key="Active" text="Active" />
+                    <core:Item key="Ended" text="Ended" />
+                    <core:Item key="Sold" text="Sold" />
+                </Select>
+
+                <Label text="{i18n>runsAndDrives}" />
+                <Switch
+                    state="{odata>RunsAndDrives}"
+                    customTextOn="Yes"
+                    customTextOff="No" />
+
+                <Label text="{i18n>location}" />
+                <Input value="{odata>Location}" />
             </f:content>
         </f:SimpleForm>
     </VBox>
