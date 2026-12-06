@@ -5,10 +5,7 @@
     <VBox >
        <f:SimpleForm id="SimpleFormDisplay"
             editable="false"
-            layout="ResponsiveGridLayout"
-            columnsM="1"
-            columnsL="1"
-            columnsXL="1">
+            layout="ResponsiveGridLayout" >
             <f:toolbar>
                 <core:Fragment fragmentName="project1.view.fragments.FormToolbar" type="XML" />
             </f:toolbar>
@@ -40,6 +37,22 @@
                 <Label text="{i18n>engineCapacity}" />
                 <Text text="{odata>EngineCapacity} L" />
 
+                <Label text="{i18n>startingPrice}" />
+                <ObjectNumber number="{odata>StartingPrice}" />
+
+                <Label text="{i18n>currentBid}" />
+                <ObjectNumber number="{odata>CurrentBid}" />
+
+                <Label text="{i18n>auctionStart}" labelFor="auction-start" />
+                <ObjectAttribute id="auction-start" text="{
+                        path: 'odata>AuctionStart',
+                        type: 'sap.ui.model.type.Date' }" />
+
+                <Label text="{i18n>auctionEnd}" labelFor="auction-end" />
+                <ObjectAttribute id="auction-end" text="{
+                        path: 'odata>AuctionEnd',
+                        type: 'sap.ui.model.type.Date' }" />
+
                 <Label text="{i18n>primaryDamage}" />
                 <Text text="{odata>PrimaryDamage}" />
 
@@ -50,6 +63,9 @@
                 <ObjectStatus
                     text="{= ${odata>RunsAndDrives} ? 'Yes' : 'No'}"
                     state="{= ${odata>RunsAndDrives} ? 'Success' : 'Error'}" />
+                
+                <Label text="{i18n>location} " />
+                <Text text="{odata>Location}" />
 
                 </f:content>
         </f:SimpleForm>

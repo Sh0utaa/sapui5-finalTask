@@ -28,8 +28,8 @@
                 <Property Name="StartingPrice" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="2" />
                 <Property Name="Currency" Type="Edm.String" MaxLength="3" />
                 <Property Name="CurrentBid" Type="Edm.Decimal" Precision="12" Scale="2"/>
-                <Property Name="AuctionStart" Type="Edm.DateTime"/>
-                <Property Name="AuctionEnd" Type="Edm.DateTime"/>
+                <Property Name="AuctionStart" Type="Edm.Date"/>
+                <Property Name="AuctionEnd" Type="Edm.Date"/>
                 <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="20"/>
                 <Property Name="PrimaryDamage" Type="Edm.String" MaxLength="100"/>
                 <Property Name="SecondaryDamage" Type="Edm.String" MaxLength="100"/>
