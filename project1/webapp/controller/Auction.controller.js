@@ -16,6 +16,7 @@ sap.ui.define([
     return BaseController.extend("project1.controller.Auction", {
         onInit() {
             this.getRouter().getRoute("auction").attachMatched(this.onRouteMatched, this);
+            this.getRouter().getRoute("auctionCreate").attachMatched(this.onCreateRouteMatched, this);
 
             const oModel = new JSONModel();
 
@@ -45,6 +46,10 @@ sap.ui.define([
                     expand: "Bids"
                 }
             });
+        },
+
+        onCreateRouteMatched() {
+            this._setMode(MODES.CREATE);
         },
 
         onNavBack() {

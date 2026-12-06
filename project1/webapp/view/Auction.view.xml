@@ -67,11 +67,8 @@
                             <VBox visible="{= ${view>/mode} === 'display'}">
                                 <core:Fragment fragmentName="project1.view.fragments.AuctionDisplay" type="XML" />
                             </VBox>
-                            <VBox visible="{= ${view>/mode} === 'edit'}">
-                                <core:Fragment fragmentName="project1.view.fragments.AuctionEdit" type="XML" />
-                            </VBox>
-                            <VBox visible="{= ${view>/mode} === 'create'}">
-                                <core:Fragment fragmentName="project1.view.fragments.AuctionCreate" type="XML" />
+                            <VBox visible="{= ${view>/mode} !== 'display'}">
+                                <core:Fragment fragmentName="project1.view.fragments.AuctionForm" type="XML" />
                             </VBox>
                         </uxap:blocks>
                     </uxap:ObjectPageSubSection>

@@ -13,11 +13,12 @@
                 <core:Fragment fragmentName="project1.view.fragments.FormToolbar" type="XML" />
             </f:toolbar>
             <f:content>
-                <Label text="{i18n>vehicleId}" />
-                <Text text="{odata>ListingID}" />
+
+                <Label text="{i18n>vehicleId}" visible="{= ${view>/mode} === 'edit' }" />
+                <Text text="{odata>ListingID}" visible="{= ${view>/mode} === 'edit' }" />
 
                 <Label text="{i18n>vin}" />
-                <Text text="{odata>VIN}" />
+                <Input value="{odata>VIN}" editable="{= ${view>/mode} === 'create' }" />
 
                 <Label text="{i18n>makeModel}" />
                 <Input value="{odata>MakeModel}" />
@@ -54,6 +55,18 @@
 
                 <Label text="{i18n>currentBid}" />
                 <Input value="{odata>CurrentBid}" type="Number" />
+
+                <Label text="{i18n>auctionStart}" labelFor="pickerAuctionStart" />
+                <DatePicker
+                    id="pickerAuctionStart"
+                    required="true"
+                    value="{path: 'odata>AuctionStart', type: 'sap.ui.model.odata.type.Date' }" />
+
+                <Label text="{i18n>auctionEnd}" labelFor="pickerAuctionEnd" />
+                <DatePicker
+                    id="pickerAuctionEnd"
+                    required="true"
+                    value="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.Date' }" />
 
                 <Label text="{i18n>primaryDamage}" />
                 <Input value="{odata>PrimaryDamage}" />

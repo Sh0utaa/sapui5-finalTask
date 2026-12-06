@@ -99,7 +99,7 @@
         {
           "name": "auctionCreate",
           "pattern": "auction/new",
-          "target": ["TargetMain", "TargetCreateAuction"]
+          "target": ["TargetMain", "TargetAuction"]
         },
         {
           "name": "auction",
@@ -117,12 +117,7 @@
           "id": "Auction",
           "name": "Auction",
           "controlAggregation": "midColumnPages"
-        },
-        "TargetCreateAuction": {
-          "id": "CreateAuction",
-          "name": "CreateAuction",
-          "controlAggregation": "midColumnPages"
-        }
+        } 
       }
     },
     "rootView": {
