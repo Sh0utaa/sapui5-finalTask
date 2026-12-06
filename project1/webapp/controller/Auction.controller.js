@@ -49,7 +49,27 @@ sap.ui.define([
         },
 
         onCreateRouteMatched() {
+            this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
+
             this._setMode(MODES.CREATE);
+
+            const oModel = this.getModel("odata");
+            const oContext = oModel.createEntry("/VehicleListings", {
+                success: (oCreated) => {
+                    MessageToast.show(this.getText("auctionConfirmation", [this.getText("created")]));
+
+                    this.getRouter().navTo("auction", {
+                        vehicleID: oCreated.ListingID
+                    }, true);
+                },
+                error: (oError) => {
+                    MessageBox.error(this.getText("auctionEditError"));
+                    console.error(oError);
+                }
+            });
+            
+
+            this.getView().setBindingContext(oContext, "odata");
         },
 
         onNavBack() {

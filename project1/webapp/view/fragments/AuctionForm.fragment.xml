@@ -8,29 +8,27 @@
             layout="ResponsiveGridLayout"
             columnsM="1"
             columnsL="1"
-            columnsXL="1">
-            <f:toolbar>
-                <core:Fragment fragmentName="project1.view.fragments.FormToolbar" type="XML" />
-            </f:toolbar>
+            columnsXL="1"
+            core:require="{ formatMessage: 'sap/base/strings/formatMessage', DateType: 'sap/ui/model/type/Date' }">
             <f:content>
 
-                <Label text="{i18n>vehicleId}" visible="{= ${view>/mode} === 'edit' }" />
+                <Label text="{i18n>vehicleId}" visible="{= ${view>/mode} === 'edit' }" required="true" />
                 <Text text="{odata>ListingID}" visible="{= ${view>/mode} === 'edit' }" />
 
                 <Label text="{i18n>vin}" />
-                <Input value="{odata>VIN}" editable="{= ${view>/mode} === 'create' }" />
+                <Input value="{odata>VIN}" editable="{= ${view>/mode} === 'create' }" required="true" />
 
-                <Label text="{i18n>makeModel}" />
+                <Label text="{i18n>makeModel}" required="true" />
                 <Input value="{odata>MakeModel}" />
 
-                <Label text="{i18n>year}" />
+                <Label text="{i18n>year}" required="true" />
                 <Input value="{odata>Year}" />
 
                 <!-- TODO FORMAT KM -->
-                <Label text="{i18n>mileage}" />
+                <Label text="{i18n>mileage}" required="true" />
                 <Input value="{odata>Mileage}" />
 
-                <Label text="{i18n>color}" />
+                <Label text="{i18n>color}" required="true" />
                 <Input value="{odata>Color}" />
 
                 <Label text="{i18n>fuelType}" />
@@ -47,26 +45,26 @@
                     <core:Item key="Manual" text="Manual" />
                 </Select>
 
-                <Label text="{i18n>engineCapacity}" />
-                <Input value="{odata>EngineCapacity}" />
+                <Label text="{i18n>engineCapacity}" required="true" />
+                <Input value="{odata>EngineCapacity}" type="Number" />
 
-                <Label text="{i18n>startingPrice}" />
+                <Label text="{i18n>startingPrice}" required="true" />
                 <Input value="{odata>StartingPrice}" type="Number" />
 
                 <Label text="{i18n>currentBid}" />
-                <Input value="{odata>CurrentBid}" type="Number" />
+                <Input value="{odata>CurrentBid}" type="Number" editable="{= ${view>/mode} !== 'create' }" />
 
                 <Label text="{i18n>auctionStart}" labelFor="pickerAuctionStart" />
                 <DatePicker
                     id="pickerAuctionStart"
                     required="true"
-                    value="{path: 'odata>AuctionStart', type: 'sap.ui.model.odata.type.Date' }" />
+                    value="{path: 'odata>AuctionStart', type: 'DateType' }" />
 
                 <Label text="{i18n>auctionEnd}" labelFor="pickerAuctionEnd" />
                 <DatePicker
                     id="pickerAuctionEnd"
                     required="true"
-                    value="{path: 'odata>AuctionEnd', type: 'sap.ui.model.odata.type.Date' }" />
+                    value="{path: 'odata>AuctionEnd', type: 'DateType' }" />
 
                 <Label text="{i18n>primaryDamage}" />
                 <Input value="{odata>PrimaryDamage}" />
@@ -76,9 +74,10 @@
 
                 <Label text="{i18n>status}" />
                 <Select selectedKey="{odata>Status}">
-                    <core:Item key="Active" text="Active" />
-                    <core:Item key="Ended" text="Ended" />
-                    <core:Item key="Sold" text="Sold" />
+                    <core:Item key="Active" text="{i18n>active}" />
+                    <core:Item key="Ended" text="{i18n>ended}" />
+                    <core:Item key="Upcoming" text="{i18n>upcoming}" />
+                    <core:Item key="Sold" text="{i18n>sold}" />
                 </Select>
 
                 <Label text="{i18n>runsAndDrives}" />
