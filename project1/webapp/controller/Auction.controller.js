@@ -7,37 +7,35 @@ sap.ui.define([
 ], (BaseController, Helper, JSONModel, MessageBox, MessageToast) => {
     "use strict";
 
-    const MODES = Object.freeze({
-        DISPLAY: "display",
-        EDIT: "edit",
-        CREATE: "create"
+    const oModes = Object.freeze({
+        Display: "display",
+        Edit: "edit",
+        Create: "create"
     });
 
     return BaseController.extend("project1.controller.Auction", {
         onInit() {
-            this.getRouter().getRoute("auction").attachMatched(this.onRouteMatched, this);
-            this.getRouter().getRoute("auctionCreate").attachMatched(this.onCreateRouteMatched, this);
-
-            const oModel = new JSONModel();
-
-            oModel.setData({
+            const oModel = new JSONModel({
                 mode: "display"
             });
 
             this.getView().setModel(oModel, "view");
+
+            this.getRouter().getRoute("auction").attachPatternMatched(this.onAuctionRouteMatched, this);
+            this.getRouter().getRoute("auctionCreate").attachPatternMatched(this.onCreateRouteMatched, this);
         },
 
         _setMode(sMode) {
             this.getModel("view").setProperty("/mode", sMode);
         },
 
-        onRouteMatched(oEvent) {
+        onAuctionRouteMatched(oEvent) {
             this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
 
             const sVehicleID = oEvent.getParameter("arguments").vehicleID;
             const sPath = `/VehicleListings(${sVehicleID})`;
 
-            this._setMode(MODES.DISPLAY);
+            this._setMode(oModes.Display);
 
             this.getView().bindElement({
                 path: sPath,
@@ -51,7 +49,7 @@ sap.ui.define([
         onCreateRouteMatched() {
             this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
 
-            this._setMode(MODES.CREATE);
+            this._setMode(oModes.Create);
 
             const oModel = this.getModel("odata");
             const oContext = oModel.createEntry("/VehicleListings", {
@@ -79,7 +77,7 @@ sap.ui.define([
         },
 
         onEdit() {
-            this._setMode(MODES.EDIT);
+            this._setMode(oModes.Edit);
         },
 
         async onSave() {
@@ -98,7 +96,7 @@ sap.ui.define([
                 }
             });
 
-            this._setMode(MODES.DISPLAY);
+            this._setMode(oModes.Display);
         },
 
         onCancel() {
@@ -109,7 +107,7 @@ sap.ui.define([
                 oModel.resetChanges([oContext.getPath()]);
             }
 
-            this._setMode(MODES.DISPLAY);
+            this._setMode(oModes.Display);
         },
 
         onConfirmationMessageBoxPress() {

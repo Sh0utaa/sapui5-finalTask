@@ -1,10 +1,9 @@
 sap.ui.define([
     "project1/controller/BaseController",
-    "project1/utils/Helper",
     "sap/ui/model/json/JSONModel",
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator"
-], (BaseController, Helper, JSONModel, Filter, FilterOperator) => {
+], (BaseController, JSONModel, Filter, FilterOperator) => {
     "use strict";
 
     return BaseController.extend("project1.controller.Main", {

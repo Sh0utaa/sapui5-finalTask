@@ -7,7 +7,19 @@
             editable="false"
             layout="ResponsiveGridLayout" >
             <f:toolbar>
-                <core:Fragment fragmentName="project1.view.fragments.FormToolbar" type="XML" />
+                <Toolbar>
+                    <Title text="{i18n>auction}" />
+                    <ToolbarSpacer />
+                    <Button
+                        icon="sap-icon://edit"
+                        tooltip="{i18n>edit}"
+                        enabled="{= ${view>/mode} !== 'edit' }"
+                        press=".onEdit" />
+                    <Button
+                        icon="sap-icon://delete"
+                        tooltip="{i18n>delete}"
+                        press=".onConfirmationMessageBoxPress" />
+                </Toolbar>
             </f:toolbar>
             <f:content>
                 <Label text="{i18n>vehicleId}" />
