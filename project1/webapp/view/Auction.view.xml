@@ -34,7 +34,7 @@
                         type="Transparent"
                         icon="sap-icon://decline"
                         tooltip="{i18n>close}"
-                        press=".onNavBack" />
+                        press=".onClosePress" />
                 </uxap:navigationActions>
             </uxap:ObjectPageDynamicHeaderTitle>
         </uxap:headerTitle>

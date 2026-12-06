@@ -16,16 +16,6 @@ sap.ui.define([
             // call the base component's init function
             UIComponent.prototype.init.apply(this, arguments);
 
-            const oRouter = this.getRouter();
-            const oModel = this.getModel("odata");
-
-            // reseting pending changes after every navigation
-            oRouter.attachBeforeRouteMatched(() => {
-                if (oModel.hasPendingChanges()) {
-                    oModel.resetChanges(undefined, undefined, true);
-                }
-            });
-
             // set the device model
             this.setModel(models.createDeviceModel(), "device");
 

@@ -25,6 +25,20 @@ sap.ui.define([
             this.getRouter().getRoute("auctionCreate").attachPatternMatched(this.onCreateRouteMatched, this);
         },
 
+        onConfirmationMessageBoxPress() {
+             MessageBox.show(this.getText("deletionConfirmationSingle"), {
+                icon: MessageBox.Icon.WARNING,
+                title: "Delete",
+                actions: [MessageBox.Action.DELETE, MessageBox.Action.CANCEL],
+                emphasizedAction: MessageBox.Action.DELETE,
+                onClose: (sAction) => {
+                    if (sAction === MessageBox.Action.DELETE) {
+                        this.onDelete();
+                    }
+                }
+            });
+        },
+
         _setMode(sMode) {
             this.getModel("view").setProperty("/mode", sMode);
         },
@@ -47,6 +61,7 @@ sap.ui.define([
         },
 
         onCreateRouteMatched() {
+            this._unbindViewElement();
             this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
 
             this._setMode(oModes.Create);
@@ -70,10 +85,38 @@ sap.ui.define([
             this.getView().setBindingContext(oContext, "odata");
         },
 
-        onNavBack() {
-            this.navBack();
+        async _resetOdataChanges() {
+            const oModel = this.getModel("odata");
+            const oContext = this.getView().getBindingContext("odata");
 
-            this.getModel("view").setProperty("/editable", false);
+            if (oContext) {
+                await oModel.resetChanges([oContext.getPath()], false, true);
+            }
+
+            this._setMode(oModes.Display);
+        },
+
+        _unbindViewElement() {
+            const oView = this.getView();
+
+            oView.unbindElement("odata");
+            oView.setBindingContext(null, "odata");
+        },
+
+        onClosePress() {
+            this._unbindViewElement();
+
+            this.navBack();
+        },
+
+        onCancel() {
+            const sMode = this.getModel("view").getProperty("/mode");
+
+            if(sMode === 'create') {
+                this.onClosePress();
+            } else if (sMode === 'edit') {
+                this._resetOdataChanges();
+            }
         },
 
         onEdit() {
@@ -89,42 +132,16 @@ sap.ui.define([
             oModel.submitChanges({
                 success: () => {
                     MessageToast.show(this.getText("auctionConfirmation", [this.getText("edited")]));
+                    this._setMode(oModes.Display);
                 },
                 error: (oError) => {
                     MessageBox.error(this.getText("auctionError", this.getText("editing")));
                     console.error(oError);
                 }
             });
-
-            this._setMode(oModes.Display);
         },
 
-        onCancel() {
-            const oModel = this.getModel("odata");
-            const oContext = this.getView().getBindingContext("odata");
-
-            if(oContext) {
-                oModel.resetChanges([oContext.getPath()]);
-            }
-
-            this._setMode(oModes.Display);
-        },
-
-        onConfirmationMessageBoxPress() {
-             MessageBox.show(this.getText("deletionConfirmationSingle"), {
-                icon: MessageBox.Icon.WARNING,
-                title: "Delete",
-                actions: [MessageBox.Action.DELETE, MessageBox.Action.CANCEL],
-                emphasizedAction: MessageBox.Action.DELETE,
-                onClose: (sAction) => {
-                    if (sAction === MessageBox.Action.DELETE) {
-                        this.onDelete();
-                    }
-                }
-            });
-        },
-
-        onDelete() {
+        async onDelete() {
             const oModel = this.getModel("odata");
             const oContext = this.getView().getBindingContext("odata");
 
@@ -133,7 +150,7 @@ sap.ui.define([
             oModel.submitChanges({
                 success: () => {
                     MessageToast.show(this.getText("auctionDeletionSuccess"));
-                    this.onNavBack();
+                    this.navBack();
                 },
                 error: (oError) => {
                     MessageBox.error(this.getText("auctionDeletetionError"));
