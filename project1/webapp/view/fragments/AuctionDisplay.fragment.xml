@@ -56,10 +56,28 @@
                 }" />
 
                 <Label text="{i18n>startingPrice}" />
-                <ObjectNumber number="{odata>StartingPrice}" />
+                <ObjectNumber number="{
+                    parts: [
+                        {path: 'odata>StartingPrice'}
+                    ],
+                    type: 'CurrencyType',
+                    formatOptions: {
+                        showMeasure: false
+                    }
+                }"
+                unit="{odata>Currency}" />
 
                 <Label text="{i18n>currentBid}" />
-                <ObjectNumber number="{odata>CurrentBid}" />
+                <ObjectNumber number="{
+                    parts: [
+                        {path: 'odata>CurrentBid'}
+                    ],
+                    type: 'CurrencyType',
+                    formatOptions: {
+                        showMeasure: false
+                    }
+                }"
+                unit="{odata>Currency}" />
 
                 <Label text="{i18n>auctionStart}" labelFor="auction-start" />
                 <ObjectAttribute id="auction-start" text="{

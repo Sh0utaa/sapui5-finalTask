@@ -12,7 +12,7 @@
         upperCaseAnchorBar="false"
         headerContentPinnable="false"
         showFooter="{= ${view>/mode} !== 'display'}"
-        core:require="{ formatMessage: 'sap/base/strings/formatMessage', DateType: 'sap/ui/model/type/Date' }">
+        core:require="{ formatMessage: 'sap/base/strings/formatMessage', DateType: 'sap/ui/model/type/Date', CurrencyType: 'sap/ui/model/type/Currency' }">
 
         <uxap:headerTitle>
             <uxap:ObjectPageDynamicHeaderTitle>
@@ -55,7 +55,17 @@
                 </l:VerticalLayout>
                 <l:VerticalLayout>
                     <Label text="{i18n>startingPrice}" />
-                    <ObjectNumber number="{odata>StartingPrice}" />
+                    <ObjectNumber number="{
+                        parts: [
+                            {path: 'odata>StartingPrice'},
+                            {path: 'odata>Currency'}
+                        ],
+                        type: 'CurrencyType',
+                        formatOptions: {
+                            showMeasure: false
+                        }
+                    }"
+                    unit="{odata>Currency}" />
                 </l:VerticalLayout>
             </l:HorizontalLayout>
         </uxap:headerContent>
