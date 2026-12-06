@@ -35,7 +35,10 @@
                 <Text text="{odata>Year}" />
 
                 <Label text="{i18n>mileage}" />
-                <Text text="{odata>Mileage} km" />
+                <Text text="{
+                    parts: ['odata>Mileage', 'i18n>unitKm'],
+                    formatter: '.formatter.formatWithUnit'
+                }" />
 
                 <Label text="{i18n>color}" />
                 <Text text="{odata>Color}" />
@@ -47,13 +50,34 @@
                 <Text text="{odata>Transmission}" />
 
                 <Label text="{i18n>engineCapacity}" />
-                <Text text="{odata>EngineCapacity} L" />
+                <Text text="{
+                    parts: ['odata>EngineCapacity', 'i18n>unitLiter'],
+                    formatter: '.formatter.formatWithUnit'
+                }" />
 
                 <Label text="{i18n>startingPrice}" />
-                <ObjectNumber number="{odata>StartingPrice}" />
+                <ObjectNumber number="{
+                    parts: [
+                        {path: 'odata>StartingPrice'}
+                    ],
+                    type: 'CurrencyType',
+                    formatOptions: {
+                        showMeasure: false
+                    }
+                }"
+                unit="{odata>Currency}" />
 
                 <Label text="{i18n>currentBid}" />
-                <ObjectNumber number="{odata>CurrentBid}" />
+                <ObjectNumber number="{
+                    parts: [
+                        {path: 'odata>CurrentBid'}
+                    ],
+                    type: 'CurrencyType',
+                    formatOptions: {
+                        showMeasure: false
+                    }
+                }"
+                unit="{odata>Currency}" />
 
                 <Label text="{i18n>auctionStart}" labelFor="auction-start" />
                 <ObjectAttribute id="auction-start" text="{

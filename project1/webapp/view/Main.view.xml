@@ -6,7 +6,8 @@
     xmlns:semantic="sap.f.semantic"> 
     <semantic:SemanticPage id="page"
         core:require="{
-			formatMessage: 'sap/base/strings/formatMessage'
+			formatMessage: 'sap/base/strings/formatMessage',
+            CurrencyType: 'sap/ui/model/type/Currency'
 		}">
 
         <semantic:titleHeading>
@@ -50,8 +51,18 @@
                             ],
                             formatter: 'formatMessage'
                         }"
-                        number="{odata>CurrentBid}"
+                        number="{
+                            parts: [
+                                {path: 'odata>CurrentBid'},
+                                {path: 'odata>Currency'}
+                            ],
+                            type: 'CurrencyType',
+                            formatOptions: {
+                                showMeasure: false
+                            }
+                        }"
                         numberUnit="{odata>Currency}">
+
                         <attributes>
                             <ObjectAttribute
                                 title="{i18n>location}"
