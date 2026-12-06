@@ -4,19 +4,7 @@ sap.ui.define([
     "use strict";
 
     return {
-        confirm(fnOnConfirm, sMessage) {
-            MessageBox.confirm(sMessage, {
-                emphasizedAction: MessageBox.Action.OK,
-                icon: MessageBox.Icon.WARNING,
-                onClose: (sAction) => {
-                    if (sAction === MessageBox.Action.OK) {
-                        fnOnConfirm();
-                    }
-                }
-            });
-        },
-
-        validateAuctionData(oData, oController, sSuffix) {
+        validateAuctionData(oData, oController, sMode) {
             const iMin = 2;
             const iMax = 50;
 
@@ -37,7 +25,7 @@ sap.ui.define([
                 Location: "inputLocation"
             };
 
-            if (sSuffix === "--create") {
+            if (sMode === "create") {
                 oInputIDs.VIN = "inputVin";
             }
 
@@ -48,7 +36,7 @@ sap.ui.define([
             let bIsValid = true;
             for(let i = 0; i < aKeys.length; i++) {
                 const sProductKey = aKeys[i];
-                const oInput = oController.byId(oInputIDs[sProductKey] + sSuffix);
+                const oInput = oController.byId(oInputIDs[sProductKey]);
 
                 if(aOptionalKeys.includes(sProductKey)) {
                     oInput.setValueState("None");
@@ -70,7 +58,7 @@ sap.ui.define([
                 return false;
             }
 
-            if (sSuffix === "--create") {
+            if (sMode === "create") {
                 const sVin = (oData.VIN || "").trim();
 
                 if (sVin.length !== 17) {
@@ -79,15 +67,9 @@ sap.ui.define([
                 }
             }
 
-            const sMake = (oData.Make || "").trim();
-            if(sMake.length < iMin || sMake.length > iMax) {
-                MessageBox.error(oController.getText("lengthValidation", [oController.getText("make"), iMin, iMax]));
-                return false;
-            }
-
-            const sModel = (oData.Model || "").trim();
-            if(sModel.length < iMin || sModel.length > iMax) {
-                MessageBox.error(oController.getText("lengthValidation", [oController.getText("model"), iMin, iMax]));
+            const sMakeModel = (oData.MakeModel || "").trim();
+            if(sMakeModel.length < iMin || sMakeModel.length > iMax) {
+                MessageBox.error(oController.getText("lengthValidation", [oController.getText("makeModel"), iMin, iMax]));
                 return false;
             }
 
@@ -148,14 +130,14 @@ sap.ui.define([
                 return false;
             }
 
-            const oAuctionStartDP = oController.byId("pickerAuctionStart" + sSuffix);
+            const oAuctionStartDP = oController.byId("pickerAuctionStart");
             const dAuctionStart = new Date(oData.AuctionStart);
             if(!oAuctionStartDP.isValidValue() || isNaN(dAuctionStart.getTime())) {
                 MessageBox.error(oController.getText("validateDate", [oController.getText("auctionStart")]));
                 return false;
             }
 
-            const oAuctionEndDP = oController.byId("pickerAuctionEnd" + sSuffix);
+            const oAuctionEndDP = oController.byId("pickerAuctionEnd");
             const dAuctionEnd = new Date(oData.AuctionEnd);
             if(!oAuctionEndDP.isValidValue() || isNaN(dAuctionEnd.getTime())) {
                 MessageBox.error(oController.getText("validateDate", [oController.getText("auctionEnd")]));
