@@ -19,13 +19,14 @@
                 <uxap:heading>
                     <Title
                         text="{
-                            parts: [
-                                'i18n>listingText',
-                                'odata>MakeModel',
-                                'odata>Year'
-                            ],
-                            formatter: 'formatMessage'
-                        }" />
+                        parts: [
+                            'view>/mode',
+                            'i18n>newAuction',
+                            'odata>MakeModel',
+                            'odata>Year'
+                        ],
+                        formatter: '.formatter.formatTitle'
+                    }" />
                 </uxap:heading>
 
                 <uxap:navigationActions>
