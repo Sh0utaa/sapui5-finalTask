@@ -6,12 +6,15 @@ sap.ui.define([
 ], (BaseController, JSONModel, Filter, FilterOperator) => {
     "use strict";
 
+    const sAll = "All";
+
     return BaseController.extend("project1.controller.Main", {
 
         onInit() {
             const oModel = new JSONModel();
 
             oModel.setData({
+                selectedFuel: sAll,
                 hasSelected: false,
                 titleCount: 0
             });
@@ -24,13 +27,29 @@ sap.ui.define([
             });
         },
 
-        onSearch(oEvent) {
-            const sQuery = oEvent.getSource().getValue().trim();
-            const oBinding = this.byId("odata-list").getBinding("items");
+        
+        onSearch() {
+            this._applyFilter();
+        },
 
-            const oSearchField = sQuery ? new Filter("MakeModel", FilterOperator.Contains, sQuery) : [];
+        onFuelTypeChange() {
+            this._applyFilter();
+        },
 
-            oBinding.filter(oSearchField);
+        _applyFilter() {
+            const aFilters = [];
+
+            const sQuery = this.byId("searchField").getValue().trim();
+            if (sQuery) {
+                aFilters.push(new Filter("MakeModel", FilterOperator.Contains, sQuery));
+            }
+
+            const sFuelKey = this.byId("fuelSelect").getSelectedKey();
+            if (sFuelKey && sFuelKey !== sAll) {
+                aFilters.push(new Filter("FuelType", FilterOperator.EQ, sFuelKey));
+            }
+
+            this.byId("odata-list").getBinding("items").filter(aFilters);
         },
 
         onUpdateFinished(oEvent) {

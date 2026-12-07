@@ -30,7 +30,14 @@
                 items="{odata>/VehicleListings}">
                 <headerToolbar>
                     <Toolbar>
-                        <SearchField width="14rem" placeholder="{i18n>search}" search=".onSearch" />
+                        <SearchField id="searchField" width="14rem" placeholder="{i18n>search}" search=".onSearch" />
+                        <Select id="fuelSelect" selectedKey="{view>/selectedFuel}" change=".onFuelTypeChange" >
+                            <core:Item key="All"      text="{i18n>allFuel}" />
+                            <core:Item key="Petrol"   text="{i18n>petrol}" />
+                            <core:Item key="Diesel"   text="{i18n>diesel}" />
+                            <core:Item key="Hybrid"   text="{i18n>hybrid}" />
+                            <core:Item key="Electric" text="{i18n>electric}" />
+                        </Select>
                         <ToolbarSpacer/>
                         <Button
                             id="addUserButton"
@@ -53,7 +60,7 @@
                         }"
                         number="{
                             parts: [
-                                {path: 'odata>CurrentBid'},
+                                {path: 'odata>StartingPrice'},
                                 {path: 'odata>Currency'}
                             ],
                             type: 'CurrencyType',

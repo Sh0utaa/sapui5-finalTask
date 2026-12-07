@@ -1,7 +1,11 @@
 <core:FragmentDefinition
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
-    xmlns:f="sap.ui.layout.form">
+    xmlns:f="sap.ui.layout.form"
+    core:require="{
+        CurrencyType: 'sap/ui/model/type/Currency',
+        DateType: 'sap/ui/model/type/Date'
+    }">
     <VBox >
        <f:SimpleForm id="SimpleFormDisplay"
             editable="false"
@@ -58,7 +62,8 @@
                 <Label text="{i18n>startingPrice}" />
                 <ObjectNumber number="{
                     parts: [
-                        {path: 'odata>StartingPrice'}
+                        {path: 'odata>StartingPrice'},
+                        { path: 'odata>Currency' }
                     ],
                     type: 'CurrencyType',
                     formatOptions: {
@@ -70,7 +75,8 @@
                 <Label text="{i18n>currentBid}" />
                 <ObjectNumber number="{
                     parts: [
-                        {path: 'odata>CurrentBid'}
+                        {path: 'odata>CurrentBid'},
+                        { path: 'odata>Currency' }
                     ],
                     type: 'CurrencyType',
                     formatOptions: {

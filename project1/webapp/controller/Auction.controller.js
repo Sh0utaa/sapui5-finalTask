@@ -1,10 +1,11 @@
 sap.ui.define([
     "project1/controller/BaseController",
+    "project1/utils/Helper",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
     "sap/m/MessageToast",
     "../formatter/formatter"
-], (BaseController, JSONModel, MessageBox, MessageToast, formatter) => {
+], (BaseController, Helper, JSONModel, MessageBox, MessageToast, formatter) => {
     "use strict";
 
     const oModes = Object.freeze({
