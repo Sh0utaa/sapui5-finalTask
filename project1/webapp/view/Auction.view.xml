@@ -1,0 +1,114 @@
+<mvc:View
+    controllerName="project1.controller.Auction"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    core:require="{ formatMessage: 'sap/base/strings/formatMessage',
+                        DateType: 'sap/ui/model/type/Date',
+                        CurrencyType: 'sap/ui/model/type/Currency' }" >
+
+    <uxap:ObjectPageLayout
+        id="auction"
+        useIconTabBar="true"
+        upperCaseAnchorBar="false"
+        headerContentPinnable="false"
+        showFooter="{= ${view>/mode} !== 'display'}" >
+
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:heading>
+                    <Title
+                        text="{
+                        parts: [
+                            'view>/mode',
+                            'i18n>newAuction',
+                            'odata>MakeModel',
+                            'odata>Year'
+                        ],
+                        formatter: '.formatter.formatTitle'
+                    }" />
+                </uxap:heading>
+
+                <uxap:navigationActions>
+                    <OverflowToolbarButton
+                        id="closeColumn"
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        tooltip="{i18n>close}"
+                        press=".onClosePress" />
+                </uxap:navigationActions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:headerContent>
+            <l:HorizontalLayout visible="{= ${view>/mode} === 'display'}">
+                <l:VerticalLayout class="sapUiMediumMarginEnd">
+                    <ObjectAttribute
+                        title="{i18n>location}"
+                        text="{odata>Location}" />
+                    <ObjectAttribute
+                        title="{i18n>auctionStart}"
+                        text="{ path: 'odata>AuctionStart', type: 'DateType', formatOptions: { style: 'medium' } }" />
+                    <ObjectAttribute
+                        title="{i18n>auctionEnd}"
+                        text="{ path: 'odata>AuctionEnd', type: 'DateType', formatOptions: { style: 'medium' } }" />
+                </l:VerticalLayout>
+                <l:VerticalLayout>
+                    <Label text="{i18n>startingPrice}" />
+                    <ObjectNumber number="{
+                        parts: [
+                            {path: 'odata>StartingPrice'},
+                            {path: 'odata>Currency'}
+                        ],
+                        type: 'CurrencyType',
+                        formatOptions: {
+                            showMeasure: false
+                        }
+                    }"
+                    unit="{odata>Currency}" />
+                </l:VerticalLayout>
+            </l:HorizontalLayout>
+        </uxap:headerContent>
+
+        <uxap:sections>
+            <uxap:ObjectPageSection id="infoSection" title="{i18n>titleInfo}" titleUppercase="false" >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+                            <VBox visible="{= ${view>/mode} === 'display'}">
+                                <core:Fragment fragmentName="project1.view.fragments.AuctionDisplay" type="XML" />
+                            </VBox>
+                            <VBox visible="{= ${view>/mode} !== 'display'}">
+                                <core:Fragment fragmentName="project1.view.fragments.AuctionForm" type="XML" />
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection
+                id="bidsSection"
+                title="{i18n>titleBids}"
+                visible="{= ${view>/mode} !== 'create'}">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+                            <core:Fragment fragmentName="project1.view.fragments.Bids" type="XML" />
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+
+        <uxap:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button type="Emphasized" text="{i18n>save}" press=".onSave" />
+                <Button text="{i18n>cancel}" press=".onCancel" />
+            </OverflowToolbar>
+        </uxap:footer>
+
+    </uxap:ObjectPageLayout>
+</mvc:View>
