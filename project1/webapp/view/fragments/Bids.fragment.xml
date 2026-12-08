@@ -2,10 +2,7 @@
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
     xmlns:f="sap.ui.layout.form"
-    core:require="{
-        CurrencyType: 'sap/ui/model/type/Currency',
-        DateType: 'sap/ui/model/type/Date'
-    }">
+    core:require="{ DateType: 'sap/ui/model/type/Date' }">
         <Table
         items="{
             path: 'odata>Bids',
@@ -24,7 +21,7 @@
                     <ObjectNumber number="{odata>BidAmount}" unit="EUR" />
                     <Text text="{
                         path: 'odata>BidDate',
-                        type: 'sap.ui.model.type.DateTime',
+                        type: 'sap.ui.model.type.Date',
                         formatOptions: { style: 'medium' }
                     }" />
                 </cells>

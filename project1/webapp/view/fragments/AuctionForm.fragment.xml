@@ -4,11 +4,10 @@
     xmlns:f="sap.ui.layout.form"
     core:require="{
         CurrencyType: 'sap/ui/model/type/Currency',
-        DateType: 'sap/ui/model/type/Date'
-    }">
+        DateType: 'sap/ui/model/odata/type/DateTime' }">
     <VBox>
         <f:SimpleForm id="SimpleFormEdit"
-            editable="false"
+            editable="true"
             layout="ResponsiveGridLayout"
             columnsM="1"
             columnsL="1"
@@ -61,13 +60,13 @@
                 <DatePicker
                     id="pickerAuctionStart"
                     required="true"
-                    value="{path: 'odata>AuctionStart', type: 'DateType' }" />
+                    value="{path: 'odata>AuctionStart', type: 'DateType', constraints: { displayFormat: 'Date' } }" />
 
                 <Label text="{i18n>auctionEnd}" labelFor="pickerAuctionEnd" />
                 <DatePicker
                     id="pickerAuctionEnd"
                     required="true"
-                    value="{path: 'odata>AuctionEnd', type: 'DateType' }" />
+                    value="{path: 'odata>AuctionEnd', type: 'DateType', constraints: { displayFormat: 'Date' } }" />
 
                 <Label text="{i18n>primaryDamage}" labelFor="inputPrimaryDamage" />
                 <Input id="inputPrimaryDamage" value="{odata>PrimaryDamage}" />
