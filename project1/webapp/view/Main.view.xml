@@ -11,14 +11,7 @@
 		}">
 
         <semantic:titleHeading>
-            <Title
-				text="{
-					parts: [
-						'i18n>titleCount',
-						'view>/titleCount'
-					],
-					formatter: 'formatMessage'
-			}"/>
+            <Title text="{i18n>appTitle}" />
         </semantic:titleHeading>
 
         <semantic:content>
@@ -30,6 +23,8 @@
                 items="{odata>/VehicleListings}">
                 <headerToolbar>
                     <Toolbar>
+                        <Title text="{ parts: [ 'i18n>titleCount', 'view>/titleCount' ], formatter: 'formatMessage' }"/>
+                        <ToolbarSeparator />
                         <SearchField id="searchField" width="14rem" placeholder="{i18n>search}" search=".onSearch" />
                         <Select id="fuelSelect" selectedKey="{view>/selectedFuel}" change=".onFuelTypeChange" >
                             <core:Item key="All"      text="{i18n>allFuel}" />
