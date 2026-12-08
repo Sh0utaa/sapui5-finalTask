@@ -11,15 +11,17 @@ sap.ui.define([
     return BaseController.extend("project1.controller.Main", {
 
         onInit() {
+            const oDataModel = this.getOwnerComponent().getModel("odata");
             const oModel = new JSONModel();
 
             oModel.setData({
                 selectedFuel: sAll,
-                hasSelected: false,
-                titleCount: 0
+                hasSelected: false
             });
 
             this.getView().setModel(oModel, "view");
+
+            this.byId("odata-smartTable").setModel(oDataModel);
 
             // reset layout
             this.getRouter().getRoute("home").attachMatched(() => {
@@ -49,22 +51,12 @@ sap.ui.define([
                 aFilters.push(new Filter("FuelType", FilterOperator.EQ, sFuelKey));
             }
 
-            this.byId("odata-list").getBinding("items").filter(aFilters);
-        },
-
-        onUpdateFinished(oEvent) {
-            this._updateListItemCount(oEvent.getParameter("total"));
-        },
-
-        _updateListItemCount(iTotalItems) {
-            if(this.byId("odata-list").getBinding("items").isLengthFinal()) {
-                this.getModel("view").setProperty("/titleCount", iTotalItems);
-            }
+            this.byId("odata-smartTable").getTable().getBinding("items").filter(aFilters);
         },
 
         onPress(oEvent) {
-            const oItem = oEvent.getSource();
-            const oContext = oItem.getBindingContext("odata");
+            const oItem = oEvent.getParameter("listItem");
+            const oContext = oItem.getBindingContext();
 
             this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
             this.getRouter().navTo("auction", {
@@ -75,12 +67,6 @@ sap.ui.define([
         onCreate() {
             this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
             this.getRouter().navTo("auctionCreate");
-        },
-
-        onSelectionChange() {
-            const bHasSelected = this.byId("odata-list").getSelectedItems().length > 0;
-            this.getModel("view").setProperty("/hasSelected", bHasSelected);
         }
-
     });
 });
