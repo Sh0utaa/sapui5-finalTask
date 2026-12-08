@@ -24,13 +24,11 @@
                     <Toolbar>
                         <ToolbarSeparator />
                         <SearchField id="searchField" width="14rem" search=".onSearch" />
-                        <Select id="fuelSelect" selectedKey="{view>/selectedFuel}" change=".onFuelTypeChange">
-                            <!-- REFACTOR IN METADATA -->
-                            <core:Item key="All" text="{i18n>allFuel}" />
-                            <core:Item key="Petrol" text="{i18n>petrol}" />
-                            <core:Item key="Diesel" text="{i18n>diesel}" />
-                            <core:Item key="Hybrid" text="{i18n>hybrid}" />
-                            <core:Item key="Electric" text="{i18n>electric}" />
+                        <Select id="fuelSelect" 
+                                selectedKey="{view>/selectedFuel}" 
+                                change=".onFuelTypeChange"
+                                items="{odata>/FuelTypes}">
+                            <core:Item key="{odata>Code}" text="{odata>Name}" />
                         </Select>
                         <ToolbarSpacer />
                         <Button icon="sap-icon://add" press=".onCreate" />

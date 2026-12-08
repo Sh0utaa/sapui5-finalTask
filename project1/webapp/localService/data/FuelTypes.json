@@ -1,0 +1,7 @@
+[
+  { "Code": "All",      "Name": "All fuel types" },
+  { "Code": "Petrol",   "Name": "Petrol" },
+  { "Code": "Diesel",   "Name": "Diesel" },
+  { "Code": "Hybrid",   "Name": "Hybrid" },
+  { "Code": "Electric", "Name": "Electric" }
+]

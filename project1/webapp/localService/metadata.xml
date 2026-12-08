@@ -25,8 +25,8 @@
                 <Property Name="Transmission" Type="Edm.String" MaxLength="30"/>
                 <Property Name="EngineCapacity" Type="Edm.Decimal" Precision="5" Scale="2"/>
                 <Property Name="Color" Type="Edm.String" MaxLength="30"/>
-                <Property Name="StartingPrice" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="2" />
-                <Property Name="Currency" Type="Edm.String" MaxLength="3" />
+                <Property Name="StartingPrice" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="2"/>
+                <Property Name="Currency" Type="Edm.String" MaxLength="3"/>
                 <Property Name="CurrentBid" Type="Edm.Decimal" Precision="12" Scale="2"/>
                 <Property Name="AuctionStart" Type="Edm.DateTime"/>
                 <Property Name="AuctionEnd" Type="Edm.DateTime"/>
@@ -41,7 +41,6 @@
                     Relationship="VehicleAuction.Listing_Bids"
                     FromRole="VehicleListing"
                     ToRole="Bid"/>
-
             </EntityType>
 
             <EntityType Name="Bid">
@@ -60,6 +59,15 @@
                     Relationship="VehicleAuction.Listing_Bids"
                     FromRole="Bid"
                     ToRole="VehicleListing"/>
+            </EntityType>
+
+            <EntityType Name="FuelType">
+                <Key>
+                    <PropertyRef Name="Code"/>
+                </Key>
+
+                <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="30"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="60"/>
             </EntityType>
 
             <Association Name="Listing_Bids">
@@ -90,13 +98,15 @@
                 <EntitySet Name="Bids"
                            EntityType="VehicleAuction.Bid"/>
 
+                <EntitySet Name="FuelTypes"
+                           EntityType="VehicleAuction.FuelType"/>
+
                 <AssociationSet
                     Name="Listing_BidsSet"
                     Association="VehicleAuction.Listing_Bids">
                     <End EntitySet="VehicleListings" Role="VehicleListing"/>
                     <End EntitySet="Bids" Role="Bid"/>
                 </AssociationSet>
-
             </EntityContainer>
         </Schema>
     </edmx:DataServices>
