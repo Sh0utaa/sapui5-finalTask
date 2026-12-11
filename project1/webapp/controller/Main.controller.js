@@ -19,8 +19,6 @@ sap.ui.define([
 
             this.getView().setModel(oModel, "view");
 
-            this.byId("odata-smartTable");
-
             // reset layout
             this.getRouter().getRoute("home").attachMatched(() => {
                 this.getModel("appView").setProperty("/layout", "OneColumn");
