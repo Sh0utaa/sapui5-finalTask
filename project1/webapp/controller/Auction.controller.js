@@ -170,7 +170,7 @@ sap.ui.define([
                 }).then((oContent) => {
                     this.byId("displayContainer").addItem(oContent);
                 });
-            } else if(sMode === oModes.Edit) {
+            } else if(sMode === oModes.Edit || sMode === oModes.Create) {
                 if(this._mLoaded[sMode]) return;
                 this._mLoaded[sMode] = true;
 
