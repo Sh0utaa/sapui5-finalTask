@@ -6,22 +6,20 @@ sap.ui.define([
 ], (BaseController, JSONModel, Filter, FilterOperator) => {
     "use strict";
 
-    const sAll = "All";
-
     return BaseController.extend("project1.controller.Main", {
 
         onInit() {
-            const oDataModel = this.getOwnerComponent().getModel();
             const oModel = new JSONModel();
 
             oModel.setData({
-                selectedFuel: sAll,
+                query: "",
+                selectedFuel: "",
                 hasSelected: false
             });
 
             this.getView().setModel(oModel, "view");
 
-            this.byId("odata-smartTable").setModel(oDataModel);
+            this.byId("odata-smartTable");
 
             // reset layout
             this.getRouter().getRoute("home").attachMatched(() => {
@@ -39,15 +37,16 @@ sap.ui.define([
         },
 
         _applyFilter() {
+            const oViewModel = this.getModel("view");
             const aFilters = [];
 
-            const sQuery = this.byId("searchField").getValue().trim();
+            const sQuery = oViewModel.getProperty("/query").trim();
             if (sQuery) {
                 aFilters.push(new Filter("MakeModel", FilterOperator.Contains, sQuery));
             }
 
-            const sFuelKey = this.byId("fuelSelect").getSelectedKey();
-            if (sFuelKey && sFuelKey !== sAll) {
+            const sFuelKey = oViewModel.getProperty("/selectedFuel");
+            if (sFuelKey) {
                 aFilters.push(new Filter("FuelType", FilterOperator.EQ, sFuelKey));
             }
 

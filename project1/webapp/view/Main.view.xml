@@ -23,13 +23,16 @@
                 <smartTable:customToolbar>
                     <Toolbar>
                         <ToolbarSeparator />
-                        <SearchField id="searchField" width="14rem" search=".onSearch" />
-                        <Select id="fuelSelect" 
-                                selectedKey="{view>/selectedFuel}" 
+                        <SearchField id="searchField" width="14rem" search=".onSearch" value="{view>/query}" />
+                        <ComboBox id="fuelSelect"
+                                placeholder="{i18n>selectFuel}"
+                                showClearIcon="true"
+                                selectedKey="{view>/selectedFuel}"
+                                selectionChange=".onFuelTypeChange"
                                 change=".onFuelTypeChange"
                                 items="{/FuelTypes}">
                             <core:Item key="{Code}" text="{Name}" />
-                        </Select>
+                        </ComboBox>
                         <ToolbarSpacer />
                         <Button icon="sap-icon://add" press=".onCreate" />
                     </Toolbar>
