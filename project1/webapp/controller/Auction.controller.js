@@ -39,7 +39,6 @@ sap.ui.define([
 
             this.getView().bindElement({
                 path: sPath,
-                model: "odata",
                 parameters: {
                     expand: "Bids"
                 }
@@ -53,7 +52,7 @@ sap.ui.define([
 
             this._setMode(oModes.Create);
 
-            const oModel = this.getModel("odata");
+            const oModel = this.getModel();
             const oContext = oModel.createEntry("/VehicleListings", {
                 properties: {
                     FuelType: "Petrol",
@@ -74,7 +73,7 @@ sap.ui.define([
                 }
             });
 
-            this.getView().setBindingContext(oContext, "odata");
+            this.getView().setBindingContext(oContext);
         },
 
         onClosePress() {
@@ -99,9 +98,9 @@ sap.ui.define([
         },
 
         onSave() {
-            const oModel = this.getModel("odata");
+            const oModel = this.getModel();
             const sMode = this.getModel("view").getProperty("/mode");
-            const oContext = this.getView().getBindingContext("odata");
+            const oContext = this.getView().getBindingContext();
 
             if (!Helper.validateAuctionData(oContext.getObject(), this, sMode)) return;
 
@@ -137,8 +136,8 @@ sap.ui.define([
         },
 
         async onDelete() {
-            const oModel = this.getModel("odata");
-            const oContext = this.getView().getBindingContext("odata");
+            const oModel = this.getModel();
+            const oContext = this.getView().getBindingContext();
 
             oContext.delete();
 
@@ -161,13 +160,13 @@ sap.ui.define([
         _unbindViewElement() {
             const oView = this.getView();
 
-            oView.unbindElement("odata");
-            oView.setBindingContext(null, "odata");
+            oView.unbindElement();
+            oView.setBindingContext(null);
         },
 
         _discardPending() {
-            const oModel = this.getModel("odata");
-            const oContext = this.getView().getBindingContext("odata");
+            const oModel = this.getModel();
+            const oContext = this.getView().getBindingContext();
 
             if (oContext?.isTransient()) {
                 oModel.deleteCreatedEntry(oContext);
@@ -179,8 +178,8 @@ sap.ui.define([
         },
 
         async _resetOdataChanges() {
-            const oModel = this.getModel("odata");
-            const oContext = this.getView().getBindingContext("odata");
+            const oModel = this.getModel();
+            const oContext = this.getView().getBindingContext();
 
             if (oContext) {
                 await oModel.resetChanges([oContext.getPath()]);

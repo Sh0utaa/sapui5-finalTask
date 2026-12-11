@@ -27,8 +27,8 @@
                         <Select id="fuelSelect" 
                                 selectedKey="{view>/selectedFuel}" 
                                 change=".onFuelTypeChange"
-                                items="{odata>/FuelTypes}">
-                            <core:Item key="{odata>Code}" text="{odata>Name}" />
+                                items="{/FuelTypes}">
+                            <core:Item key="{Code}" text="{Name}" />
                         </Select>
                         <ToolbarSpacer />
                         <Button icon="sap-icon://add" press=".onCreate" />

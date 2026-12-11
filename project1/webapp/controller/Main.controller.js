@@ -11,7 +11,7 @@ sap.ui.define([
     return BaseController.extend("project1.controller.Main", {
 
         onInit() {
-            const oDataModel = this.getOwnerComponent().getModel("odata");
+            const oDataModel = this.getOwnerComponent().getModel();
             const oModel = new JSONModel();
 
             oModel.setData({

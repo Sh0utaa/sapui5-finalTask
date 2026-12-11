@@ -24,8 +24,8 @@
                         parts: [
                             'view>/mode',
                             'i18n>newAuction',
-                            'odata>MakeModel',
-                            'odata>Year'
+                            'MakeModel',
+                            'Year'
                         ],
                         formatter: '.formatter.formatTitle'
                     }" />
@@ -47,27 +47,27 @@
                 <l:VerticalLayout class="sapUiMediumMarginEnd">
                     <ObjectAttribute
                         title="{i18n>location}"
-                        text="{odata>Location}" />
+                        text="{Location}" />
                     <ObjectAttribute
                         title="{i18n>auctionStart}"
-                        text="{ path: 'odata>AuctionStart', type: 'DateType', constraints: { displayFormat: 'Date' } }" />
+                        text="{ path: 'AuctionStart', type: 'DateType', constraints: { displayFormat: 'Date' } }" />
                     <ObjectAttribute
                         title="{i18n>auctionEnd}"
-                        text="{ path: 'odata>AuctionEnd', type: 'DateType', constraints: { displayFormat: 'Date' } }" />
+                        text="{ path: 'AuctionEnd', type: 'DateType', constraints: { displayFormat: 'Date' } }" />
                 </l:VerticalLayout>
                 <l:VerticalLayout>
                     <Label text="{i18n>startingPrice}" />
                     <ObjectNumber number="{
                         parts: [
-                            {path: 'odata>StartingPrice'},
-                            {path: 'odata>Currency'}
+                            {path: 'StartingPrice'},
+                            {path: 'Currency'}
                         ],
                         type: 'CurrencyType',
                         formatOptions: {
                             showMeasure: false
                         }
                     }"
-                    unit="{odata>Currency}" />
+                    unit="{Currency}" />
                 </l:VerticalLayout>
             </l:HorizontalLayout>
         </uxap:headerContent>

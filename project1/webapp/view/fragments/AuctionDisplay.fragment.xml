@@ -26,94 +26,94 @@
             </f:toolbar>
             <f:content>
                 <Label text="{i18n>vehicleId}" />
-                <Text text="{odata>ListingID}" />
+                <Text text="{ListingID}" />
 
                 <Label text="{i18n>vin}" />
-                <Text text="{odata>VIN}" />
+                <Text text="{VIN}" />
 
                 <Label text="{i18n>makeModel}" />
-                <Text text="{odata>MakeModel}" />
+                <Text text="{MakeModel}" />
 
                 <Label text="{i18n>year}" />
-                <Text text="{odata>Year}" />
+                <Text text="{Year}" />
 
                 <Label text="{i18n>mileage}" />
                 <Text text="{
-                    parts: ['odata>Mileage', 'i18n>unitKm'],
+                    parts: ['Mileage', 'i18n>unitKm'],
                     formatter: '.formatter.formatWithUnit'
                 }" />
 
                 <Label text="{i18n>color}" />
-                <Text text="{odata>Color}" />
+                <Text text="{Color}" />
 
                 <Label text="{i18n>fuelType}" />
-                <Text text="{odata>FuelType}" />
+                <Text text="{FuelType}" />
 
                 <Label text="{i18n>transmission}" />
-                <Text text="{odata>Transmission}" />
+                <Text text="{Transmission}" />
 
                 <Label text="{i18n>engineCapacity}" />
                 <Text text="{
-                    parts: ['odata>EngineCapacity', 'i18n>unitLiter'],
+                    parts: ['EngineCapacity', 'i18n>unitLiter'],
                     formatter: '.formatter.formatWithUnit'
                 }" />
 
                 <Label text="{i18n>startingPrice}" />
                 <ObjectNumber number="{
                     parts: [
-                        {path: 'odata>StartingPrice'},
-                        { path: 'odata>Currency' }
+                        {path: 'StartingPrice'},
+                        {path: 'Currency'}
                     ],
                     type: 'CurrencyType',
                     formatOptions: {
                         showMeasure: false
                     }
                 }"
-                unit="{odata>Currency}" />
+                unit="{Currency}" />
 
                 <Label text="{i18n>currentBid}" />
                 <ObjectNumber number="{
                     parts: [
-                        {path: 'odata>CurrentBid'},
-                        { path: 'odata>Currency' }
+                        {path: 'CurrentBid'},
+                        {path: 'Currency'}
                     ],
                     type: 'CurrencyType',
                     formatOptions: {
                         showMeasure: false
                     }
                 }"
-                unit="{odata>Currency}" />
+                unit="{Currency}" />
 
                 <Label text="{i18n>auctionStart}" labelFor="auction-start" />
                 <ObjectAttribute id="auction-start" text="{
-                        path: 'odata>AuctionStart',
+                        path: 'AuctionStart',
                         type: 'DateType',
                         constraints: { displayFormat: 'Date' } }" />
 
                 <Label text="{i18n>auctionEnd}" labelFor="auction-end" />
                 <ObjectAttribute id="auction-end" text="{
-                        path: 'odata>AuctionEnd',
+                        path: 'AuctionEnd',
                         type: 'DateType',
                         constraints: { displayFormat: 'Date' } }" />
 
                 <Label text="{i18n>status}" />
-                <Text text="{odata>Status}" />
+                <Text text="{Status}" />
 
                 <Label text="{i18n>primaryDamage}" />
-                <Text text="{odata>PrimaryDamage}" />
+                <Text text="{PrimaryDamage}" />
 
                 <Label text="{i18n>secondaryDamage}" />
-                <Text text="{odata>SecondaryDamage}" />
+                <Text text="{SecondaryDamage}" />
 
                 <Label text="{i18n>runsAndDrives}" />
                 <ObjectStatus
-                    text="{= ${odata>RunsAndDrives} ? 'Yes' : 'No'}"
-                    state="{= ${odata>RunsAndDrives} ? 'Success' : 'Error'}" />
-                
-                <Label text="{i18n>location} " />
-                <Text text="{odata>Location}" />
+                    text="{= ${RunsAndDrives} ? 'Yes' : 'No'}"
+                    state="{= ${RunsAndDrives} ? 'Success' : 'Error'}" />
 
-                </f:content>
+                <Label text="{i18n>location} " />
+                <Text text="{Location}" />
+
+            </f:content>
         </f:SimpleForm>
     </VBox>
 </core:FragmentDefinition>

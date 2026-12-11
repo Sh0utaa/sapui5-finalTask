@@ -64,7 +64,7 @@
           "bundleName": "project1.i18n.i18n"
         }
       },
-      "odata": {
+      "": {
         "dataSource": "OData",
         "preload": true,
         "settings": {
