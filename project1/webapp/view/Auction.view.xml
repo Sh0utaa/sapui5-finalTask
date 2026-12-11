@@ -77,11 +77,11 @@
                 <uxap:subSections>
                     <uxap:ObjectPageSubSection>
                         <uxap:blocks>
-                            <VBox visible="{= ${view>/mode} === 'display'}">
-                                <core:Fragment fragmentName="project1.view.fragments.AuctionDisplay" type="XML" />
+                            <VBox id="displayContainer" visible="{= ${view>/mode} === 'display'}">
+                                <!-- <core:Fragment fragmentName="project1.view.fragments.AuctionDisplay" type="XML" /> -->
                             </VBox>
-                            <VBox visible="{= ${view>/mode} !== 'display'}">
-                                <core:Fragment fragmentName="project1.view.fragments.AuctionForm" type="XML" />
+                            <VBox id="formContainer" visible="{= ${view>/mode} !== 'display'}">
+                                <!-- <core:Fragment fragmentName="project1.view.fragments.AuctionForm" type="XML" /> -->
                             </VBox>
                         </uxap:blocks>
                     </uxap:ObjectPageSubSection>

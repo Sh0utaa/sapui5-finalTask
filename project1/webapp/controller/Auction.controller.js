@@ -4,8 +4,9 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
     "sap/m/MessageToast",
-    "../formatter/formatter"
-], (BaseController, Helper, JSONModel, MessageBox, MessageToast, formatter) => {
+    "../formatter/formatter",
+     "sap/ui/core/Fragment"
+], (BaseController, Helper, JSONModel, MessageBox, MessageToast, formatter, Fragment) => {
     "use strict";
 
     const oModes = Object.freeze({
@@ -23,6 +24,8 @@ sap.ui.define([
             });
 
             this.getView().setModel(oModel, "view");
+
+            this._mLoaded = {};
 
             this.getRouter().getRoute("auction").attachPatternMatched(this.onAuctionRouteMatched, this);
             this.getRouter().getRoute("auctionCreate").attachPatternMatched(this.onCreateRouteMatched, this);
@@ -155,6 +158,30 @@ sap.ui.define([
 
         _setMode(sMode) {
             this.getModel("view").setProperty("/mode", sMode);
+
+            if(sMode === oModes.Display) {
+                if(this._mLoaded[sMode]) return;
+                this._mLoaded[sMode] = true;
+
+                Fragment.load({
+                    id: this.getView().getId(),
+                    name: "project1.view.fragments.AuctionDisplay",
+                    controller: this
+                }).then((oContent) => {
+                    this.byId("displayContainer").addItem(oContent);
+                });
+            } else if(sMode === oModes.Edit) {
+                if(this._mLoaded[sMode]) return;
+                this._mLoaded[sMode] = true;
+
+                Fragment.load({
+                    id: this.getView().getId(),
+                    name: "project1.view.fragments.AuctionForm",
+                    controller: this
+                }).then((oContent) => {
+                    this.byId("formContainer").addItem(oContent);
+                });
+            }
         },
 
         _unbindViewElement() {
