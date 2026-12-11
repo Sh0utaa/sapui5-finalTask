@@ -1,6 +1,46 @@
-<mvc:View controllerName="project1.controller.Main"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
+<mvc:View
+    controllerName="project1.controller.Main"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns:core="sap.ui.core"
+    xmlns:smartTable="sap.ui.comp.smarttable"> 
+    <Page id="page"
+        title="{i18n>appTitle}"
+        core:require="{
+			formatMessage: 'sap/base/strings/formatMessage',
+            CurrencyType: 'sap/ui/model/type/Currency'
+		}">
+
+        <content>
+            <smartTable:SmartTable 
+                id="odata-smartTable"
+                entitySet="VehicleListings"
+                tableType="ResponsiveTable"
+                header="{i18n>tableHeader}"
+                showRowCount="true"
+                enableAutoBinding="true"
+                initiallyVisibleFields="MakeModel,Year,FuelType,StartingPrice,Location,Mileage">
+                <smartTable:customToolbar>
+                    <Toolbar>
+                        <ToolbarSeparator />
+                        <SearchField id="searchField" width="14rem" search=".onSearch" value="{view>/query}" />
+                        <ComboBox id="fuelSelect"
+                                placeholder="{i18n>selectFuel}"
+                                showClearIcon="true"
+                                selectedKey="{view>/selectedFuel}"
+                                selectionChange=".onFuelTypeChange"
+                                change=".onFuelTypeChange"
+                                items="{/FuelTypes}">
+                            <core:Item key="{Code}" text="{Name}" />
+                        </ComboBox>
+                        <ToolbarSpacer />
+                        <Button icon="sap-icon://add" press=".onCreate" />
+                    </Toolbar>
+                </smartTable:customToolbar>
+                <Table growing="true" itemPress=".onPress" >
+                    <ColumnListItem type="Navigation" />
+                </Table>
+            </smartTable:SmartTable>
+        </content>
     </Page>
 </mvc:View>

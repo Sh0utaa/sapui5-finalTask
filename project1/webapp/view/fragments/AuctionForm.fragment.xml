@@ -1,0 +1,96 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    core:require="{
+        DateType: 'sap/ui/model/odata/type/DateTime' }">
+    <VBox>
+        <f:SimpleForm id="SimpleFormEdit"
+            editable="true"
+            layout="ResponsiveGridLayout"
+            columnsM="1"
+            columnsL="1"
+            columnsXL="1" >
+            <f:content>
+
+                <Label text="{i18n>vehicleId}" labelFor="textListingId" visible="{= ${view>/mode} === 'display' }" required="true" />
+                <Text id="textListingId" text="{ListingID}" visible="{= ${view>/mode} === 'display' }" />
+
+                <Label text="{i18n>vin}" labelFor="inputVin" required="true" />
+                <Input id="inputVin" value="{VIN}" editable="{= ${view>/mode} === 'create' }" required="true" />
+
+                <Label text="{i18n>makeModel}" labelFor="inputMakeModel" required="true" />
+                <Input id="inputMakeModel" value="{MakeModel}" />
+
+                <Label text="{i18n>year}" labelFor="inputYear" required="true" />
+                <Input id="inputYear" value="{Year}" />
+
+                <!-- TODO FORMAT KM -->
+                <Label text="{i18n>mileage}" labelFor="inputMileage" required="true" />
+                <Input id="inputMileage" value="{Mileage}" />
+
+                <Label text="{i18n>color}" labelFor="inputColor" required="true" />
+                <Input id="inputColor" value="{Color}" />
+
+                <Label text="{i18n>fuelType}" labelFor="selectFuelType" />
+                <Select id="selectFuelType" selectedKey="{FuelType}">
+                    <core:Item key="Petrol" text="{i18n>petrol}" />
+                    <core:Item key="Diesel" text="{i18n>diesel}" />
+                    <core:Item key="Hybrid" text="{i18n>hybrid}" />
+                    <core:Item key="Electric" text="{i18n>electric}" />
+                </Select>
+
+                <Label text="{i18n>transmission}" labelFor="selectTransmission" />
+                <Select id="selectTransmission" selectedKey="{Transmission}">
+                    <core:Item key="Automatic" text="Automatic" />
+                    <core:Item key="Manual" text="Manual" />
+                </Select>
+
+                <Label text="{i18n>engineCapacity}" labelFor="inputEngineCapacity" required="true" />
+                <Input id="inputEngineCapacity" value="{EngineCapacity}" type="Number" />
+
+                <Label text="{i18n>startingPrice}" labelFor="inputStartingPrice" required="true" />
+                <Input id="inputStartingPrice" value="{StartingPrice}" type="Number" />
+
+                <Label text="{i18n>currentBid}" labelFor="inputCurrentBid" />
+                <Input id="inputCurrentBid" value="{CurrentBid}" type="Number" editable="{= ${view>/mode} !== 'create' }" />
+
+                <Label text="{i18n>auctionStart}" labelFor="pickerAuctionStart" />
+                <DatePicker
+                    id="pickerAuctionStart"
+                    required="true"
+                    value="{path: 'AuctionStart', type: 'DateType', constraints: { displayFormat: 'Date' } }" />
+
+                <Label text="{i18n>auctionEnd}" labelFor="pickerAuctionEnd" />
+                <DatePicker
+                    id="pickerAuctionEnd"
+                    required="true"
+                    value="{path: 'AuctionEnd', type: 'DateType', constraints: { displayFormat: 'Date' } }" />
+
+                <Label text="{i18n>primaryDamage}" labelFor="inputPrimaryDamage" />
+                <Input id="inputPrimaryDamage" value="{PrimaryDamage}" />
+
+                <Label text="{i18n>secondaryDamage}" labelFor="inputSecondaryDamage" />
+                <Input id="inputSecondaryDamage" value="{SecondaryDamage}" />
+
+                <Label text="{i18n>status}" labelFor="selectStatus" />
+                <Select id="selectStatus" selectedKey="{Status}">
+                    <core:Item key="Active" text="{i18n>active}" />
+                    <core:Item key="Ended" text="{i18n>ended}" />
+                    <core:Item key="Upcoming" text="{i18n>upcoming}" />
+                    <core:Item key="Sold" text="{i18n>sold}" />
+                </Select>
+
+                <Label text="{i18n>runsAndDrives}" labelFor="switchRunsAndDrives" />
+                <Switch
+                    id="switchRunsAndDrives"
+                    state="{RunsAndDrives}"
+                    customTextOn="Yes"
+                    customTextOff="No" />
+
+                <Label text="{i18n>location}" labelFor="inputLocation" />
+                <Input id="inputLocation" value="{Location}" />
+            </f:content>
+        </f:SimpleForm>
+    </VBox>
+</core:FragmentDefinition>

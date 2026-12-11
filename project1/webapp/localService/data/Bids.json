@@ -1,0 +1,170 @@
+[
+  {
+    "BidID": 1,
+    "ListingID": 1,
+    "BidderName": "Alex Novak",
+    "BidAmount": "7100.00",
+    "BidDate": "/Date(1795942800000)/"
+  },
+  {
+    "BidID": 2,
+    "ListingID": 1,
+    "BidderName": "Priya Patel",
+    "BidAmount": "7450.00",
+    "BidDate": "/Date(1796036400000)/"
+  },
+  {
+    "BidID": 3,
+    "ListingID": 1,
+    "BidderName": "Sara Mitchell",
+    "BidAmount": "7900.00",
+    "BidDate": "/Date(1796130000000)/"
+  },
+  {
+    "BidID": 4,
+    "ListingID": 2,
+    "BidderName": "Maria Santos",
+    "BidAmount": "8600.00",
+    "BidDate": "/Date(1796119200000)/"
+  },
+  {
+    "BidID": 5,
+    "ListingID": 2,
+    "BidderName": "Tom Becker",
+    "BidAmount": "9000.00",
+    "BidDate": "/Date(1796212800000)/"
+  },
+  {
+    "BidID": 6,
+    "ListingID": 2,
+    "BidderName": "Luis Ortega",
+    "BidAmount": "9350.00",
+    "BidDate": "/Date(1796306400000)/"
+  },
+  {
+    "BidID": 7,
+    "ListingID": 3,
+    "BidderName": "Jordan Lee",
+    "BidAmount": "12000.00",
+    "BidDate": "/Date(1795680000000)/"
+  },
+  {
+    "BidID": 8,
+    "ListingID": 3,
+    "BidderName": "Chen Wei",
+    "BidAmount": "12800.00",
+    "BidDate": "/Date(1795773600000)/"
+  },
+  {
+    "BidID": 9,
+    "ListingID": 3,
+    "BidderName": "Alex Novak",
+    "BidAmount": "13400.00",
+    "BidDate": "/Date(1795867200000)/"
+  },
+  {
+    "BidID": 10,
+    "ListingID": 4,
+    "BidderName": "Priya Patel",
+    "BidAmount": "7800.00",
+    "BidDate": "/Date(1796374800000)/"
+  },
+  {
+    "BidID": 11,
+    "ListingID": 4,
+    "BidderName": "Sara Mitchell",
+    "BidAmount": "8100.00",
+    "BidDate": "/Date(1796468400000)/"
+  },
+  {
+    "BidID": 12,
+    "ListingID": 4,
+    "BidderName": "Maria Santos",
+    "BidAmount": "8450.00",
+    "BidDate": "/Date(1796562000000)/"
+  },
+  {
+    "BidID": 13,
+    "ListingID": 5,
+    "BidderName": "Tom Becker",
+    "BidAmount": "15200.00",
+    "BidDate": "/Date(1795251600000)/"
+  },
+  {
+    "BidID": 14,
+    "ListingID": 5,
+    "BidderName": "Luis Ortega",
+    "BidAmount": "16100.00",
+    "BidDate": "/Date(1795345200000)/"
+  },
+  {
+    "BidID": 15,
+    "ListingID": 5,
+    "BidderName": "Jordan Lee",
+    "BidAmount": "16900.00",
+    "BidDate": "/Date(1795438800000)/"
+  },
+  {
+    "BidID": 16,
+    "ListingID": 6,
+    "BidderName": "Chen Wei",
+    "BidAmount": "5200.00",
+    "BidDate": "/Date(1796029200000)/"
+  },
+  {
+    "BidID": 17,
+    "ListingID": 6,
+    "BidderName": "Alex Novak",
+    "BidAmount": "5500.00",
+    "BidDate": "/Date(1796122800000)/"
+  },
+  {
+    "BidID": 18,
+    "ListingID": 6,
+    "BidderName": "Priya Patel",
+    "BidAmount": "5750.00",
+    "BidDate": "/Date(1796216400000)/"
+  },
+  {
+    "BidID": 19,
+    "ListingID": 7,
+    "BidderName": "Sara Mitchell",
+    "BidAmount": "10100.00",
+    "BidDate": "/Date(1795424400000)/"
+  },
+  {
+    "BidID": 20,
+    "ListingID": 7,
+    "BidderName": "Maria Santos",
+    "BidAmount": "10300.00",
+    "BidDate": "/Date(1795518000000)/"
+  },
+  {
+    "BidID": 21,
+    "ListingID": 7,
+    "BidderName": "Tom Becker",
+    "BidAmount": "10600.00",
+    "BidDate": "/Date(1795611600000)/"
+  },
+  {
+    "BidID": 22,
+    "ListingID": 8,
+    "BidderName": "Luis Ortega",
+    "BidAmount": "7500.00",
+    "BidDate": "/Date(1796202000000)/"
+  },
+  {
+    "BidID": 23,
+    "ListingID": 8,
+    "BidderName": "Jordan Lee",
+    "BidAmount": "7900.00",
+    "BidDate": "/Date(1796295600000)/"
+  },
+  {
+    "BidID": 24,
+    "ListingID": 8,
+    "BidderName": "Chen Wei",
+    "BidAmount": "8200.00",
+    "BidDate": "/Date(1796389200000)/"
+  }
+]

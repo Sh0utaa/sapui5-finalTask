@@ -1,0 +1,119 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    core:require="{
+        CurrencyType: 'sap/ui/model/type/Currency',
+        DateType: 'sap/ui/model/type/DateTime' }">
+    <VBox>
+        <f:SimpleForm id="SimpleFormDisplay"
+            editable="false"
+            layout="ResponsiveGridLayout" >
+            <f:toolbar>
+                <Toolbar>
+                    <Title text="{i18n>auction}" />
+                    <ToolbarSpacer />
+                    <Button
+                        icon="sap-icon://edit"
+                        tooltip="{i18n>edit}"
+                        enabled="{= ${view>/mode} !== 'edit' }"
+                        press=".onEdit" />
+                    <Button
+                        icon="sap-icon://delete"
+                        tooltip="{i18n>delete}"
+                        press=".onConfirmationMessageBoxPress" />
+                </Toolbar>
+            </f:toolbar>
+            <f:content>
+                <Label text="{i18n>vehicleId}" />
+                <Text text="{ListingID}" />
+
+                <Label text="{i18n>vin}" />
+                <Text text="{VIN}" />
+
+                <Label text="{i18n>makeModel}" />
+                <Text text="{MakeModel}" />
+
+                <Label text="{i18n>year}" />
+                <Text text="{Year}" />
+
+                <Label text="{i18n>mileage}" />
+                <Text text="{
+                    parts: ['Mileage', 'i18n>unitKm'],
+                    formatter: '.formatter.formatWithUnit'
+                }" />
+
+                <Label text="{i18n>color}" />
+                <Text text="{Color}" />
+
+                <Label text="{i18n>fuelType}" />
+                <Text text="{FuelType}" />
+
+                <Label text="{i18n>transmission}" />
+                <Text text="{Transmission}" />
+
+                <Label text="{i18n>engineCapacity}" />
+                <Text text="{
+                    parts: ['EngineCapacity', 'i18n>unitLiter'],
+                    formatter: '.formatter.formatWithUnit'
+                }" />
+
+                <Label text="{i18n>startingPrice}" />
+                <ObjectNumber number="{
+                    parts: [
+                        {path: 'StartingPrice'},
+                        {path: 'Currency'}
+                    ],
+                    type: 'CurrencyType',
+                    formatOptions: {
+                        showMeasure: false
+                    }
+                }"
+                unit="{Currency}" />
+
+                <Label text="{i18n>currentBid}" />
+                <ObjectNumber number="{
+                    parts: [
+                        {path: 'CurrentBid'},
+                        {path: 'Currency'}
+                    ],
+                    type: 'CurrencyType',
+                    formatOptions: {
+                        showMeasure: false
+                    }
+                }"
+                unit="{Currency}" />
+
+                <Label text="{i18n>auctionStart}" labelFor="auction-start" />
+                <ObjectAttribute id="auction-start" text="{
+                        path: 'AuctionStart',
+                        type: 'DateType',
+                        constraints: { displayFormat: 'Date' } }" />
+
+                <Label text="{i18n>auctionEnd}" labelFor="auction-end" />
+                <ObjectAttribute id="auction-end" text="{
+                        path: 'AuctionEnd',
+                        type: 'DateType',
+                        constraints: { displayFormat: 'Date' } }" />
+
+                <Label text="{i18n>status}" />
+                <Text text="{Status}" />
+
+                <Label text="{i18n>primaryDamage}" />
+                <Text text="{PrimaryDamage}" />
+
+                <Label text="{i18n>secondaryDamage}" />
+                <Text text="{SecondaryDamage}" />
+
+                <Label text="{i18n>runsAndDrives}" />
+                <ObjectStatus
+                    text="{= ${RunsAndDrives} ? 'Yes' : 'No'}"
+                    state="{= ${RunsAndDrives} ? 'Success' : 'Error'}" />
+
+                <Label text="{i18n>location} " />
+                <Text text="{Location}" />
+
+            </f:content>
+        </f:SimpleForm>
+    </VBox>
+</core:FragmentDefinition>
