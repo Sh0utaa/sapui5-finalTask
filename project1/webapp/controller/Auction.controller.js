@@ -160,28 +160,25 @@ sap.ui.define([
             this.getModel("view").setProperty("/mode", sMode);
 
             if(sMode === oModes.Display) {
-                if(this._mLoaded[sMode]) return;
-                this._mLoaded[sMode] = true;
-
-                Fragment.load({
-                    id: this.getView().getId(),
-                    name: "project1.view.fragments.AuctionDisplay",
-                    controller: this
-                }).then((oContent) => {
-                    this.byId("displayContainer").addItem(oContent);
-                });
+                this._loadFragment("display", "project1.view.fragments.AuctionDisplay", "displayContainer");
             } else if(sMode === oModes.Edit || sMode === oModes.Create) {
-                if(this._mLoaded[sMode]) return;
-                this._mLoaded[sMode] = true;
+                this._loadFragment("form", "project1.view.fragments.AuctionForm", "formContainer");
+            }
+        },
 
-                Fragment.load({
+        _loadFragment(sKey, sName, sContainerId) {
+            if(!this._mLoaded[sKey]) {
+                this._mLoaded[sKey] = Fragment.load({
                     id: this.getView().getId(),
-                    name: "project1.view.fragments.AuctionForm",
+                    name: sName,
                     controller: this
                 }).then((oContent) => {
-                    this.byId("formContainer").addItem(oContent);
+                    this.byId(sContainerId).addItem(oContent);
+                    return oContent;
                 });
             }
+            
+            return this._mLoaded[sKey];
         },
 
         _unbindViewElement() {

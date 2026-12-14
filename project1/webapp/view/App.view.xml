@@ -1,4 +1,4 @@
-<mvc:View xmlns:m="sap.m" controllerName="project1.controller.App"
+<mvc:View controllerName="project1.controller.App"
     displayBlock="true"
     height="100%"
     xmlns="sap.m"
