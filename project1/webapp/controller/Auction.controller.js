@@ -4,9 +4,8 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox",
     "sap/m/MessageToast",
-    "../formatter/formatter",
-     "sap/ui/core/Fragment"
-], (BaseController, Helper, JSONModel, MessageBox, MessageToast, formatter, Fragment) => {
+    "../formatter/formatter"
+], (BaseController, Helper, JSONModel, MessageBox, MessageToast, formatter) => {
     "use strict";
 
     const oModes = Object.freeze({
@@ -167,18 +166,16 @@ sap.ui.define([
         },
 
         _loadFragment(sKey, sName, sContainerId) {
-            if(!this._mLoaded[sKey]) {
-                this._mLoaded[sKey] = Fragment.load({
-                    id: this.getView().getId(),
-                    name: sName,
-                    controller: this
+            if(!this._mFragments[sKey]) {
+                this._mFragments[sKey] = this.loadFragment({
+                    name: sName
                 }).then((oContent) => {
                     this.byId(sContainerId).addItem(oContent);
                     return oContent;
                 });
             }
             
-            return this._mLoaded[sKey];
+            return this._mFragments[sKey];
         },
 
         _unbindViewElement() {
