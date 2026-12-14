@@ -25,7 +25,6 @@
                 <Label text="{i18n>year}" labelFor="inputYear" required="true" />
                 <Input id="inputYear" value="{Year}" />
 
-                <!-- TODO FORMAT KM -->
                 <Label text="{i18n>mileage}" labelFor="inputMileage" required="true" />
                 <Input id="inputMileage" value="{Mileage}" />
 
@@ -67,7 +66,7 @@
                     required="true"
                     value="{path: 'AuctionEnd', type: 'DateType', constraints: { displayFormat: 'Date' } }" />
 
-                <Label text="{i18n>primaryDamage}" labelFor="inputPrimaryDamage" />
+                <Label text="{i18n>primaryDamage}" labelFor="inputPrimaryDamage" required="true" />
                 <Input id="inputPrimaryDamage" value="{PrimaryDamage}" />
 
                 <Label text="{i18n>secondaryDamage}" labelFor="inputSecondaryDamage" />

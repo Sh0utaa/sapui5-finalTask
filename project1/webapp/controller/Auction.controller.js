@@ -25,7 +25,7 @@ sap.ui.define([
 
             this.getView().setModel(oModel, "view");
 
-            this._mLoaded = {};
+            this._mFragments = {};
 
             this.getRouter().getRoute("auction").attachPatternMatched(this.onAuctionRouteMatched, this);
             this.getRouter().getRoute("auctionCreate").attachPatternMatched(this.onCreateRouteMatched, this);
