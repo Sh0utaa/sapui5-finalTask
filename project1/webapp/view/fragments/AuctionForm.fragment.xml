@@ -3,7 +3,8 @@
     xmlns:core="sap.ui.core"
     xmlns:f="sap.ui.layout.form"
     core:require="{
-        DateType: 'sap/ui/model/odata/type/DateTime' }">
+        DateType: 'sap/ui/model/odata/type/DateTime',
+        Integer: 'sap/ui/model/odata/type/Int32' }">
     <VBox>
         <f:SimpleForm id="SimpleFormEdit"
             editable="true"
@@ -23,10 +24,10 @@
                 <Input id="inputMakeModel" value="{MakeModel}" />
 
                 <Label text="{i18n>year}" labelFor="inputYear" required="true" />
-                <Input id="inputYear" value="{Year}" />
+                <Input id="inputYear" value="{path: 'Year', type: 'Integer'}" />
 
                 <Label text="{i18n>mileage}" labelFor="inputMileage" required="true" />
-                <Input id="inputMileage" value="{Mileage}" />
+                <Input id="inputMileage" value="{path: 'Mileage', type: 'Integer'}" />
 
                 <Label text="{i18n>color}" labelFor="inputColor" required="true" />
                 <Input id="inputColor" value="{Color}" />

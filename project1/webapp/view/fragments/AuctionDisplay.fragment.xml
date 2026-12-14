@@ -4,7 +4,7 @@
     xmlns:f="sap.ui.layout.form"
     core:require="{
         CurrencyType: 'sap/ui/model/type/Currency',
-        DateType: 'sap/ui/model/type/DateTime' }">
+        DateType: 'sap/ui/model/type/Date' }">
     <VBox>
         <f:SimpleForm id="SimpleFormDisplay"
             editable="false"
