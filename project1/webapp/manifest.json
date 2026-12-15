@@ -14,6 +14,17 @@
       "id": "@sap/generator-fiori:basic",
       "version": "1.30.0",
       "toolsId": "eca7a395-e957-46e1-9bc6-21580bfd84c8"
+    },
+    "dataSources": {
+      "OData": {
+        "uri": "/odata",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
     }
   },
   "sap.ui": {
@@ -33,12 +44,13 @@
     }
   },
   "sap.ui5": {
-    "flexEnabled": true,
+    "flexEnabled": false,
     "dependencies": {
       "minUI5Version": "1.154.0",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.f": {}
       }
     },
     "contentDensities": {
@@ -51,6 +63,13 @@
         "settings": {
           "bundleName": "project1.i18n.i18n"
         }
+      },
+      "": {
+        "dataSource": "OData",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
       }
     },
     "resources": {
@@ -62,9 +81,8 @@
     },
     "routing": {
       "config": {
-        "routerClass": "sap.m.routing.Router",
-        "controlAggregation": "pages",
-        "controlId": "app",
+        "routerClass": "sap.f.routing.Router",
+        "controlId": "layout",
         "transition": "slide",
         "type": "View",
         "viewType": "XML",
@@ -74,18 +92,32 @@
       },
       "routes": [
         {
-          "name": "RouteMain",
-          "pattern": ":?query:",
-          "target": [
-            "TargetMain"
-          ]
+          "name": "home",
+          "pattern": "",
+          "target": ["TargetMain"]
+        },
+        {
+          "name": "auctionCreate",
+          "pattern": "auction/new",
+          "target": ["TargetMain", "TargetAuction"]
+        },
+        {
+          "name": "auction",
+          "pattern": "auction/{vehicleID}",
+          "target": ["TargetMain", "TargetAuction"]
         }
       ],
       "targets": {
         "TargetMain": {
           "id": "Main",
-          "name": "Main"
-        }
+          "name": "Main",
+          "controlAggregation": "beginColumnPages"
+        },
+        "TargetAuction": {
+          "id": "Auction",
+          "name": "Auction",
+          "controlAggregation": "midColumnPages"
+        } 
       }
     },
     "rootView": {
